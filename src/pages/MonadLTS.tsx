@@ -49,7 +49,7 @@ const MonadLTS = () => {
             Monad LTS is what comes after Monad OS, for founders whose business has started to outgrow the way they've been running it. The inner work keeps going, and this time we build the outside to match it: the systems, the team, the AI.
           </p>
           <Link to="/apply" className={`${ctaClass} mt-8`}>Continue the work</Link>
-          <p className="mt-4 text-[15px] text-body">By invitation, after Monad OS.</p>
+          <p className="mt-4 text-[15px] text-body">After Monad OS. You can apply to keep going.</p>
         </div>
       </section>
 
@@ -120,10 +120,10 @@ const MonadLTS = () => {
             <span className="font-extrabold">This begins</span> with a conversation
           </h2>
           <p className="mt-6 text-[18px] text-body leading-[1.7]">
-            Monad LTS is offered by invitation, after Monad OS. If you've done the 30 days and you want to keep going, tell me. Places are limited, because the partnership only works when the context is already deep.
+            Monad LTS picks up after Monad OS. If you've done the 30 days and you want to keep going, you can apply. Places are limited, because the partnership only works when the context is already deep.
           </p>
           <Link to="/apply" className={`${ctaClass} mt-9`}>Continue the work</Link>
-          <p className="mt-4 text-[15px] text-body">Monad OS graduates. Reviewed personally.</p>
+          <p className="mt-4 text-[15px] text-body">Monad OS graduates. Applications reviewed personally.</p>
         </div>
       </section>
 

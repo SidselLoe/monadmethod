@@ -47,7 +47,7 @@ const offers = [
   {
     eyebrow: "Monad LTS",
     title: "Long-term work",
-    body: "For founders who've done Monad OS and want me in their corner as the business and the stakes grow. By invitation.",
+    body: "For founders who've done Monad OS and want me in their corner as the business and the stakes grow. Apply after Monad OS.",
     cta: { href: "/monad-lts", label: "Learn more", internal: true },
   },
 ];
