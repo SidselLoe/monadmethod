@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { z } from "zod";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/sections/Footer";
@@ -17,6 +17,8 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
+const stepSchemas = [schema.pick({ lts_building: true }), schema.pick({ lts_help: true }), schema.pick({ name: true, email: true, whatsapp_number: true })];
+
 const labelClass = "block text-[14px] font-normal text-foreground";
 const fieldClass = "mt-2 rounded-xl border-border bg-card text-[18px]";
 const ctaClass = "inline-flex justify-center bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors disabled:opacity-60";
@@ -24,10 +26,34 @@ const ctaClass = "inline-flex justify-center bg-accent text-accent-foreground te
 const MonadLTSApply = () => {
   usePageMeta("Apply to Monad LTS | Sidsel Løschenkohl", "The Monad LTS application, for people who've done Monad OS and want to keep going.", { canonical: "https://www.monadmethod.com/monad-lts/apply", ogType: "website" });
   const [form, setForm] = useState<Form>({ lts_building: "", lts_help: "", name: "", email: "", whatsapp_number: "" });
+  const [step, setStep] = useState(1);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [sent, setSent] = useState(false);
+  const textRef = useRef<HTMLTextAreaElement | null>(null);
+  const firstRef = useRef<HTMLInputElement | null>(null);
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setForm({ ...form, [k]: e.target.value }); setError(""); };
+
+  useEffect(() => {
+    if (step === 2) textRef.current?.focus();
+    if (step === 3) firstRef.current?.focus();
+  }, [step]);
+
+  const validateStep = (s: number) => {
+    const parsed = stepSchemas[s - 1].safeParse(form);
+    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please answer this question."); return false; }
+    setError("");
+    return true;
+  };
+
+  const advance = () => {
+    if (step >= 3 || !validateStep(step)) return;
+    setStep(step + 1);
+  };
+
+  const onTextAreaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); advance(); }
+  };
 
   const submit = async () => {
     const parsed = schema.safeParse(form);
@@ -61,14 +87,26 @@ const MonadLTSApply = () => {
                 <p className="mt-3 text-[18px] text-body leading-[1.7]">Your application is in. I review every one personally.</p>
               </div>
             ) : (
-              <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="space-y-5">
-                <label className={labelClass}>What are you building right now, and what are you trying to grow?<Textarea rows={4} maxLength={4000} value={form.lts_building} onChange={set("lts_building")} className={fieldClass} /></label>
-                <label className={labelClass}>What do you want help with over the next few months?<Textarea rows={4} maxLength={4000} value={form.lts_help} onChange={set("lts_help")} className={fieldClass} /></label>
-                <label className={labelClass}>First name<Input autoComplete="given-name" maxLength={100} value={form.name} onChange={set("name")} className={`${fieldClass} h-12`} /></label>
-                <label className={labelClass}>Email<Input type="email" autoComplete="email" maxLength={255} value={form.email} onChange={set("email")} className={`${fieldClass} h-12`} /></label>
-                <label className={labelClass}>WhatsApp number<Input type="tel" autoComplete="tel" placeholder="include country code" maxLength={40} value={form.whatsapp_number} onChange={set("whatsapp_number")} className={`${fieldClass} h-12`} /></label>
+              <form onSubmit={(e) => { e.preventDefault(); if (step < 3) { advance(); return; } void submit(); }} className="space-y-5">
+                <div className="space-y-2">
+                  <p className="text-[13px] uppercase font-semibold text-foreground">Step {step} of 3</p>
+                  <div className="h-[2px] w-full bg-border"><div className="h-[2px] bg-foreground transition-all duration-300" style={{ width: `${(step / 3) * 100}%` }} /></div>
+                </div>
+                {step === 1 && (
+                  <label className={labelClass}>What are you building right now, and what are you trying to grow?<Textarea ref={textRef} rows={4} maxLength={4000} value={form.lts_building} onChange={set("lts_building")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
+                )}
+                {step === 2 && (
+                  <label className={labelClass}>What do you want help with over the next few months?<Textarea ref={textRef} rows={4} maxLength={4000} value={form.lts_help} onChange={set("lts_help")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
+                )}
+                {step === 3 && (
+                  <>
+                    <label className={labelClass}>First name<Input ref={firstRef} autoComplete="given-name" maxLength={100} value={form.name} onChange={set("name")} className={`${fieldClass} h-12`} /></label>
+                    <label className={labelClass}>Email<Input type="email" autoComplete="email" maxLength={255} value={form.email} onChange={set("email")} className={`${fieldClass} h-12`} /></label>
+                    <label className={labelClass}>WhatsApp number<Input type="tel" autoComplete="tel" placeholder="include country code" maxLength={40} value={form.whatsapp_number} onChange={set("whatsapp_number")} className={`${fieldClass} h-12`} /></label>
+                  </>
+                )}
                 {error && <p role="alert" className="text-[14px] text-foreground">{error}</p>}
-                <button type="submit" disabled={saving} className={`${ctaClass} w-full`}>Send application</button>
+                <button type="submit" disabled={saving || (step < 3 && !form[step === 1 ? "lts_building" : "lts_help"].trim())} className={`${ctaClass} w-full`}>{step === 3 ? "Send application" : "Continue"}</button>
               </form>
             )}
           </div>
