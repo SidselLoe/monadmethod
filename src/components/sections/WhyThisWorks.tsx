@@ -31,13 +31,6 @@ const cards = [
   },
 ];
 
-const MonadSymbol = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="20" height="20" className="text-mint">
-    <circle cx="60" cy="60" r="46" fill="none" stroke="currentColor" strokeWidth="13"/>
-    <circle cx="60" cy="60" r="11" fill="currentColor"/>
-  </svg>
-);
-
 const WhyThisWorks = () => {
   return (
     <section className="bg-background py-[100px] px-8">
@@ -48,23 +41,31 @@ const WhyThisWorks = () => {
 
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-5">
           {cards.map((c) => (
-            <div
+            <figure
               key={c.heading}
-              className="relative bg-background border border-border rounded-xl p-8"
+              className="relative flex h-full flex-col overflow-hidden rounded-2xl bg-warm px-8 pb-7 pt-6 shadow-card transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:shadow-card-hover"
             >
-              <div className="absolute top-8 right-8">
-                <MonadSymbol />
-              </div>
-              <h3 className="text-[20px] font-extrabold text-foreground pr-8">
+              <span
+                aria-hidden
+                className="block h-12 select-none text-[110px] font-extrabold leading-none text-mint-light"
+              >
+                {"\u201C"}
+              </span>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mint">
                 {c.heading}
-              </h3>
-              <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                {c.body}
               </p>
-              <p className="mt-4 text-[13px] font-semibold text-foreground">
-                {c.name}
-              </p>
-            </div>
+              <div className="flex flex-1 items-center py-3">
+                <blockquote className="text-[22px] leading-[1.55] text-foreground">
+                  {c.body}
+                </blockquote>
+              </div>
+              <figcaption className="pt-1">
+                <div className="h-px w-10 bg-mint" />
+                <p className="mt-3 text-[13px] font-medium text-foreground">
+                  {c.name}
+                </p>
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>

@@ -85,6 +85,8 @@ export default {
       boxShadow: {
         funnel: "var(--shadow-funnel)",
         "funnel-video": "var(--shadow-funnel-video)",
+        card: "var(--shadow-card)",
+        "card-hover": "var(--shadow-card-hover)",
       },
       keyframes: {
         "accordion-down": {
