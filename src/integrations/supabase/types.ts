@@ -22,9 +22,13 @@ export type Database = {
           desired_outcome: string | null
           edit_token: string | null
           email: string
+          helper_questions: string[] | null
           id: string
           investment_readiness: string | null
+          lts_building: string | null
+          lts_help: string | null
           name: string
+          program: string
           recurring_pattern: string | null
           referral_source: string | null
           status: string
@@ -38,9 +42,13 @@ export type Database = {
           desired_outcome?: string | null
           edit_token?: string | null
           email: string
+          helper_questions?: string[] | null
           id?: string
           investment_readiness?: string | null
+          lts_building?: string | null
+          lts_help?: string | null
           name: string
+          program?: string
           recurring_pattern?: string | null
           referral_source?: string | null
           status?: string
@@ -54,9 +62,13 @@ export type Database = {
           desired_outcome?: string | null
           edit_token?: string | null
           email?: string
+          helper_questions?: string[] | null
           id?: string
           investment_readiness?: string | null
+          lts_building?: string | null
+          lts_help?: string | null
           name?: string
+          program?: string
           recurring_pattern?: string | null
           referral_source?: string | null
           status?: string

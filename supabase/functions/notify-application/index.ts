@@ -6,7 +6,7 @@ import { sendTemplateEmail } from '../_shared/transactional-email-templates/send
 const Body = z.object({
   applicationId: z.string().uuid(),
   token: z.string().uuid(),
-  stage: z.enum(['started', 'complete']),
+  stage: z.enum(['started', 'complete', 'lts']),
 })
 
 const QUESTIONS: [string, string][] = [
@@ -19,6 +19,11 @@ const QUESTIONS: [string, string][] = [
   ['desired_outcome', 'If the next 30 days went really well, what would be different?'],
   ['investment_readiness', "Monad OS is a paid 30-day program. If it's the right fit, are you ready to invest in yourself now?"],
   ['referral_source', 'How did you find me?'],
+]
+
+const LTS_QUESTIONS: [string, string][] = [
+  ['lts_building', 'What are you building right now, and what are you trying to grow?'],
+  ['lts_help', 'What do you want help with over the next few months?'],
 ]
 
 const json = (body: unknown, status = 200) =>
@@ -36,7 +41,9 @@ Deno.serve(async (req) => {
   const { data: app, error } = await admin.from('applications').select('*').eq('id', applicationId).maybeSingle()
   if (error) { console.error('lookup failed', error.code); return json({ error: 'Lookup failed' }, 500) }
   // Only the visitor holding the private token can trigger, and only for the matching stage.
-  if (!app || app.edit_token !== token || app.status !== stage) return json({ error: 'Not available' }, 404)
+  const expectedStatus = stage === 'lts' ? 'started' : stage
+  const expectedProgram = stage === 'lts' ? 'lts' : 'os'
+  if (!app || app.edit_token !== token || app.status !== expectedStatus || app.program !== expectedProgram) return json({ error: 'Not available' }, 404)
 
   const digits = String(app.whatsapp_number ?? '').replace(/\D/g, '')
   const when = stage === 'complete' ? app.updated_at : app.created_at
@@ -48,7 +55,11 @@ Deno.serve(async (req) => {
     name: app.name, email: app.email, whatsapp: app.whatsapp_number,
     whatsappLink: digits ? `https://wa.me/${digits}` : '', time,
   }
-  const templateData = stage === 'started' ? base : {
+  const templateData = stage === 'started' ? base : stage === 'lts' ? {
+    ...base,
+    answers: LTS_QUESTIONS.map(([key, question]) => ({ question, answer: String(app[key] ?? '') })),
+    helperQuestions: Array.isArray(app.helper_questions) ? app.helper_questions : [],
+  } : {
     ...base,
     readiness: app.investment_readiness,
     answers: QUESTIONS.map(([key, question]) => ({ question, answer: String(app[key] ?? '') })),
@@ -58,7 +69,7 @@ Deno.serve(async (req) => {
     const result = await sendTemplateEmail(`application-${stage}`, 'sidsel@loschenkohl.com', {
       templateData,
       idempotencyKey: `application-${stage}-${applicationId}`,
-      fromName: 'Monad OS applications',
+      fromName: stage === 'lts' ? 'Monad LTS applications' : 'Monad OS applications',
       replyTo: app.email,
     })
     return json(result)

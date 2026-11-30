@@ -12,3 +12,6 @@ project_id = "mezcbtqvtpwmfmyvjkcj"
 
   [functions.confirm-agreement]
     verify_jwt = false
+
+  [functions.lts-helper]
+    verify_jwt = false
