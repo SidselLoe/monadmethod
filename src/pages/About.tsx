@@ -70,7 +70,7 @@ const About = () => {
               <span className="font-normal block">I lived first</span>
             </h1>
             <p className="mt-7 text-[20px] text-body font-normal leading-[1.7]">
-              I help founders and high achievers upgrade the operating system they're running on.
+              I help people update the operating system they've been running on.
             </p>
             <Button asChild className="mt-8 bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 h-auto rounded-full hover:bg-accent/90">
               <Link to="/apply">APPLY NOW</Link>
@@ -131,7 +131,7 @@ const About = () => {
           <div className="mt-10 space-y-6 text-[18px] leading-[1.7] font-normal text-body max-w-[640px] mx-auto text-center">
             <p>I work with people whose business, career or creative work comes from who they are, at the point where the next chapter is asking for something different.</p>
             <p>The work starts inside. Activations, workbooks and strategic sessions clear what keeps the old identity in place, and as that changes, the way you build changes too, because the person building it has changed. Same you, same results.</p>
-            <p>I naturally gravitate to founders. When you live from the most authentic expression of yourself, you want to create, and building someone else's vision stops being enough. That's why Monad LTS exists. You don't need to be a founder to do this work, but for a lot of people it's where living in alignment leads.</p>
+            <p>A lot of the people I work with end up building something of their own. When you live from the clearest expression of who you are, you want to create, and building someone else's vision stops being enough. That's part of why Monad LTS exists, for when the work comes from you and the business keeps growing. You don't need to run anything to do this work. For a lot of people, it's just where living in alignment leads.</p>
           </div>
         </div>
       </section>

@@ -14,7 +14,7 @@ const MonadSymbol = ({ color }: { color: string }) => (
 );
 
 const forYou = [
-  "What you build comes from you",
+  "Your work comes from you, whatever form it takes",
   "You can feel there's more, even if you can't name it yet",
   "You've taken your life into your own hands. No one is coming to save you.",
   "You're open to energy work and you'll show up fully in the sessions",
