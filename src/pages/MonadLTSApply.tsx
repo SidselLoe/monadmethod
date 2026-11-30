@@ -17,7 +17,11 @@ const schema = z.object({
 });
 type Form = z.infer<typeof schema>;
 
-const stepSchemas = [schema.pick({ lts_building: true }), schema.pick({ lts_help: true }), schema.pick({ name: true, email: true, whatsapp_number: true })];
+const stepSchemas = [
+  schema.pick({ name: true, email: true, whatsapp_number: true }),
+  schema.pick({ lts_building: true }),
+  schema.pick({ lts_help: true }),
+];
 
 const labelClass = "block text-[14px] font-normal text-foreground";
 const fieldClass = "mt-2 rounded-xl border-border bg-card text-[18px]";
@@ -35,8 +39,8 @@ const MonadLTSApply = () => {
   const set = (k: keyof Form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => { setForm({ ...form, [k]: e.target.value }); setError(""); };
 
   useEffect(() => {
-    if (step === 2) textRef.current?.focus();
-    if (step === 3) firstRef.current?.focus();
+    if (step === 1) firstRef.current?.focus();
+    if (step === 2 || step === 3) textRef.current?.focus();
   }, [step]);
 
   const validateStep = (s: number) => {
@@ -44,6 +48,11 @@ const MonadLTSApply = () => {
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please answer this question."); return false; }
     setError("");
     return true;
+  };
+
+  const stepReady = (s: number) => {
+    const values = s === 1 ? [form.name, form.email, form.whatsapp_number] : s === 2 ? [form.lts_building] : [form.lts_help];
+    return values.every((v) => v.trim().length > 0);
   };
 
   const advance = () => {
@@ -93,20 +102,20 @@ const MonadLTSApply = () => {
                   <div className="h-[2px] w-full bg-border"><div className="h-[2px] bg-foreground transition-all duration-300" style={{ width: `${(step / 3) * 100}%` }} /></div>
                 </div>
                 {step === 1 && (
-                  <label className={labelClass}>What are you building right now, and what are you trying to grow?<Textarea ref={textRef} rows={4} maxLength={4000} value={form.lts_building} onChange={set("lts_building")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
-                )}
-                {step === 2 && (
-                  <label className={labelClass}>What do you want help with over the next few months?<Textarea ref={textRef} rows={4} maxLength={4000} value={form.lts_help} onChange={set("lts_help")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
-                )}
-                {step === 3 && (
                   <>
                     <label className={labelClass}>First name<Input ref={firstRef} autoComplete="given-name" maxLength={100} value={form.name} onChange={set("name")} className={`${fieldClass} h-12`} /></label>
                     <label className={labelClass}>Email<Input type="email" autoComplete="email" maxLength={255} value={form.email} onChange={set("email")} className={`${fieldClass} h-12`} /></label>
                     <label className={labelClass}>WhatsApp number<Input type="tel" autoComplete="tel" placeholder="include country code" maxLength={40} value={form.whatsapp_number} onChange={set("whatsapp_number")} className={`${fieldClass} h-12`} /></label>
                   </>
                 )}
+                {step === 2 && (
+                  <label className={labelClass}>What are you building right now, and what are you trying to grow?<Textarea ref={textRef} rows={2} maxLength={4000} value={form.lts_building} onChange={set("lts_building")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
+                )}
+                {step === 3 && (
+                  <label className={labelClass}>What do you want help with over the next few months?<Textarea ref={textRef} rows={2} maxLength={4000} value={form.lts_help} onChange={set("lts_help")} onKeyDown={onTextAreaKeyDown} className={fieldClass} /></label>
+                )}
                 {error && <p role="alert" className="text-[14px] text-foreground">{error}</p>}
-                <button type="submit" disabled={saving || (step < 3 && !form[step === 1 ? "lts_building" : "lts_help"].trim())} className={`${ctaClass} w-full`}>{step === 3 ? "Send application" : "Continue"}</button>
+                <button type="submit" disabled={saving || (step < 3 && !stepReady(step))} className={`${ctaClass} w-full`}>{step === 3 ? "Send application" : "Continue"}</button>
               </form>
             )}
           </div>
