@@ -32,14 +32,14 @@ const ProblemProgram = () => {
           <div className="bg-card border border-border rounded-xl p-7 sm:p-8">
               <h3 className="text-[20px] font-extrabold text-foreground">It all runs through you</h3>
               <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                You're the one holding it, you can't switch off, and it doesn't feel safe to let anyone else carry it.
+                You're the one holding it all together, you can't switch off, and it doesn't feel safe to let anyone else carry it.
               </p>
           </div>
 
           <div className="bg-card border border-border rounded-xl p-7 sm:p-8">
-              <h3 className="text-[20px] font-extrabold text-foreground">It's working, and you can feel there's more</h3>
+              <h3 className="text-[20px] font-extrabold text-foreground">It's working, and it still feels empty</h3>
               <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                Nothing is wrong, exactly. You can just feel a bigger version of this that you haven't reached yet.
+                From the outside you've made it, you hit the things you were chasing, and quietly none of it lands the way you thought it would.
               </p>
           </div>
         </div>
