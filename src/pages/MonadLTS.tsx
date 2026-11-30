@@ -30,7 +30,7 @@ const ctaClass =
 const MonadLTS = () => {
   usePageMeta(
     "Monad LTS | Sidsel Løschenkohl",
-    "Monad LTS is the long-term partnership that picks up where Monad OS ends. By invitation, after Monad OS.",
+    "Monad LTS is the long-term partnership that comes after Monad OS, for founders building from who they've become, with the systems, team and AI around it.",
     { canonical: "https://www.monadmethod.com/monad-lts", ogType: "website" }
   );
   return (
