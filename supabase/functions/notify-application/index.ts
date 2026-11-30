@@ -58,7 +58,6 @@ Deno.serve(async (req) => {
   const templateData = stage === 'started' ? base : stage === 'lts' ? {
     ...base,
     answers: LTS_QUESTIONS.map(([key, question]) => ({ question, answer: String(app[key] ?? '') })),
-    helperQuestions: Array.isArray(app.helper_questions) ? app.helper_questions : [],
   } : {
     ...base,
     readiness: app.investment_readiness,

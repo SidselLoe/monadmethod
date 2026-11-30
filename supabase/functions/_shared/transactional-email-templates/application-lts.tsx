@@ -8,11 +8,11 @@ interface Props {
   whatsapp?: string
   whatsappLink?: string
   time?: string
-  helperQuestions?: string[]
+  readiness?: string
   answers?: { question: string; answer: string }[]
 }
 
-const Email = ({ name = 'Unknown', email = '', whatsapp = '', whatsappLink = '', time = '', answers = [], helperQuestions = [] }: Props) => (
+const Email = ({ name = 'Unknown', email = '', whatsapp = '', whatsappLink = '', time = '', answers = [] }: Props) => (
   <Html lang="en" dir="ltr">
     <Head />
     <Preview>Monad LTS application: {name}</Preview>
@@ -32,13 +32,6 @@ const Email = ({ name = 'Unknown', email = '', whatsapp = '', whatsappLink = '',
             <Text style={text}>{a.answer || '(no answer)'}</Text>
           </React.Fragment>
         ))}
-        {helperQuestions.length > 0 && (
-          <>
-            <Hr style={hr} />
-            <Text style={question}>Questions the page helper couldn't answer</Text>
-            {helperQuestions.map((q, i) => <Text key={i} style={text}>• {q}</Text>)}
-          </>
-        )}
       </Container>
     </Body>
   </Html>
@@ -51,7 +44,7 @@ export const template = {
   to: 'sidsel@loschenkohl.com',
   previewData: {
     name: 'Jane', email: 'jane@example.com', whatsapp: '+44 7000 000000', whatsappLink: 'https://wa.me/447000000000',
-    time: '2 Oct 2026, 22:40 (London)', helperQuestions: ['How much does it cost?'],
+    time: '2 Oct 2026, 22:40 (London)',
     answers: [{ question: 'What are you building right now, and what are you trying to grow?', answer: 'A design studio.' }],
   },
 } satisfies TemplateEntry

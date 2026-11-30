@@ -1,0 +1,1 @@
+COMMENT ON COLUMN public.applications.helper_questions IS 'DEPRECATED: AI helper removed; no longer written or read.';

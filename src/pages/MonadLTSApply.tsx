@@ -21,55 +21,9 @@ const labelClass = "block text-[14px] font-normal text-foreground";
 const fieldClass = "mt-2 rounded-xl border-border bg-card text-[18px]";
 const ctaClass = "inline-flex justify-center bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors disabled:opacity-60";
 
-type Exchange = { question: string; answer?: string; unanswered?: boolean };
-
-const Helper = ({ onPass, passed }: { onPass: (q: string) => void; passed: string[] }) => {
-  const [question, setQuestion] = useState("");
-  const [log, setLog] = useState<Exchange[]>([]);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState("");
-  const ask = async () => {
-    const q = question.trim();
-    if (q.length < 2 || busy) return;
-    setBusy(true); setError("");
-    const { data, error: fnError } = await supabase.functions.invoke("lts-helper", { body: { question: q.slice(0, 500) } });
-    setBusy(false);
-    if (fnError || !data || data.error) { setError("The helper couldn't answer right now. You can still add your question to your application."); setLog((l) => [...l, { question: q, unanswered: true }]); setQuestion(""); return; }
-    setLog((l) => [...l, data.answered ? { question: q, answer: data.answer } : { question: q, unanswered: true }]);
-    setQuestion("");
-  };
-  return (
-    <div className="bg-card border border-border rounded-2xl p-6 sm:p-8">
-      <h2 className="text-[20px] font-extrabold text-foreground">Questions before you apply?</h2>
-      <p className="mt-2 text-[16px] text-body leading-[1.7]">Ask about Monad LTS. If it can't be answered here, you can send it to me with your application.</p>
-      <div className="mt-5 space-y-5">
-        {log.map((x, i) => (
-          <div key={i} className="text-[16px] leading-[1.7]">
-            <p className="font-semibold text-foreground">{x.question}</p>
-            {x.answer ? <p className="mt-1 text-body">{x.answer}</p> : (
-              <div className="mt-1 text-body">
-                <p>That's one for me to answer personally.</p>
-                {passed.includes(x.question)
-                  ? <p className="mt-1 font-semibold text-foreground">Added to your application.</p>
-                  : <button type="button" onClick={() => onPass(x.question)} className="mt-1 underline text-foreground">Add this question to my application</button>}
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
-      <form onSubmit={(e) => { e.preventDefault(); void ask(); }} className="mt-5 flex flex-col gap-3 sm:flex-row">
-        <Input aria-label="Your question" placeholder="e.g. Do I need to have done Monad OS?" maxLength={500} value={question} onChange={(e) => setQuestion(e.target.value)} className="h-12 rounded-xl border-border bg-background text-[16px]" />
-        <button type="submit" disabled={busy} className={ctaClass}>{busy ? "Thinking…" : "Ask"}</button>
-      </form>
-      {error && <p role="alert" className="mt-3 text-[14px] text-foreground">{error}</p>}
-    </div>
-  );
-};
-
 const MonadLTSApply = () => {
   usePageMeta("Apply to Monad LTS | Sidsel Løschenkohl", "The Monad LTS application, for people who've done Monad OS and want to keep going.", { canonical: "https://www.monadmethod.com/monad-lts/apply", ogType: "website" });
   const [form, setForm] = useState<Form>({ lts_building: "", lts_help: "", name: "", email: "", whatsapp_number: "" });
-  const [passed, setPassed] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [sent, setSent] = useState(false);
@@ -81,7 +35,7 @@ const MonadLTSApply = () => {
     setSaving(true); setError("");
     const id = crypto.randomUUID();
     const token = crypto.randomUUID();
-    const payload: TablesInsert<"applications"> = { id, edit_token: token, status: "started", program: "lts", name: parsed.data.name, email: parsed.data.email, whatsapp_number: parsed.data.whatsapp_number, lts_building: parsed.data.lts_building, lts_help: parsed.data.lts_help, helper_questions: passed.length ? passed.slice(0, 10).map((q) => q.slice(0, 500)) : null };
+    const payload: TablesInsert<"applications"> = { id, edit_token: token, status: "started", program: "lts", name: parsed.data.name, email: parsed.data.email, whatsapp_number: parsed.data.whatsapp_number, lts_building: parsed.data.lts_building, lts_help: parsed.data.lts_help };
     const { error: saveError } = await supabase.from("applications").insert(payload);
     if (saveError) { setSaving(false); setError("Your application could not be saved. Please try again."); return; }
     await supabase.functions.invoke("notify-application", { body: { applicationId: id, token, stage: "lts" } });
@@ -113,13 +67,11 @@ const MonadLTSApply = () => {
                 <label className={labelClass}>First name<Input autoComplete="given-name" maxLength={100} value={form.name} onChange={set("name")} className={`${fieldClass} h-12`} /></label>
                 <label className={labelClass}>Email<Input type="email" autoComplete="email" maxLength={255} value={form.email} onChange={set("email")} className={`${fieldClass} h-12`} /></label>
                 <label className={labelClass}>WhatsApp number<Input type="tel" autoComplete="tel" placeholder="include country code" maxLength={40} value={form.whatsapp_number} onChange={set("whatsapp_number")} className={`${fieldClass} h-12`} /></label>
-                {passed.length > 0 && <p className="text-[14px] text-foreground">Your {passed.length === 1 ? "question" : `${passed.length} questions`} from the helper will be sent with this.</p>}
                 {error && <p role="alert" className="text-[14px] text-foreground">{error}</p>}
                 <button type="submit" disabled={saving} className={`${ctaClass} w-full`}>Send application</button>
               </form>
             )}
           </div>
-          {!sent && <div className="mt-8"><Helper passed={passed} onPass={(q) => setPassed((p) => (p.includes(q) || p.length >= 10 ? p : [...p, q]))} /></div>}
         </div>
       </section>
       <Footer />
