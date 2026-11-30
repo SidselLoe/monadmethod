@@ -46,7 +46,7 @@ const MonadLTS = () => {
             <span className="font-normal block">Now you build from it.</span>
           </h1>
           <p className="mt-7 text-[20px] text-body leading-[1.7] max-w-[800px] mx-auto">
-            Monad LTS is the long-term partnership that picks up where Monad OS ends, for founders whose work now has to grow without them holding every piece of it. The inner work continues, and this time the systems, the team and the AI get built around it.
+            Monad LTS is what comes after Monad OS, for founders whose business has started to outgrow the way they've been running it. The inner work keeps going, and this time we build the outside to match it: the systems, the team, the AI.
           </p>
           <Link to="/apply" className={`${ctaClass} mt-8`}>Continue the work</Link>
           <p className="mt-4 text-[15px] text-body">By invitation, after Monad OS.</p>
@@ -71,7 +71,7 @@ const MonadLTS = () => {
             <span className="font-extrabold">How the work</span> compounds
           </h2>
           <p className="mt-6 text-[18px] text-body leading-[1.7] max-w-[800px] mx-auto text-center">
-            The thesis gets literal at this level. What you build can only grow as far as you can hold, so capacity is the real ceiling. The work is to keep expanding what you can hold, while the structure around you carries more of the weight.
+            At this level it's not a metaphor. What you build can only grow as far as you can hold, so your capacity is the actual ceiling. The work is to keep expanding what you can hold, while the structure around you carries more of the weight.
           </p>
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
             {cards.map((c) => (
