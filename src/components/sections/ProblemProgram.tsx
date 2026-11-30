@@ -13,39 +13,39 @@ const ProblemProgram = () => {
           {/* Big card - left, spans full height */}
           <div className="bg-card border border-border rounded-xl overflow-hidden flex flex-col">
             <div className="p-7 sm:p-8">
-              <h3 className="text-[20px] font-extrabold text-foreground">The plateau</h3>
+              <h3 className="text-[20px] font-extrabold text-foreground">You keep doing more, and nothing moves</h3>
               <p className="mt-3 text-[15px] text-body leading-[1.7]">
-                Same effort, same results, same ceiling. You keep doing more, and it keeps not moving.
+                Same effort, same hours, same ceiling, no matter how hard you push at it.
               </p>
             </div>
           </div>
 
           {/* Top right card */}
           <div className="bg-card border border-border rounded-xl p-7 sm:p-8">
-              <h3 className="text-[20px] font-extrabold text-foreground">The pattern</h3>
+              <h3 className="text-[20px] font-extrabold text-foreground">New people, same problem</h3>
               <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                New people, new places, same story. In love, in work, in friendships.
+                A different relationship, a different hire, a different year, and you end up in the same place.
               </p>
           </div>
 
           {/* Bottom right card */}
           <div className="bg-card border border-border rounded-xl p-7 sm:p-8">
-              <h3 className="text-[20px] font-extrabold text-foreground">The weight</h3>
+              <h3 className="text-[20px] font-extrabold text-foreground">It all runs through you</h3>
               <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                Everything runs through you. You're always on, and you can't switch off.
+                You're the one holding it, you can't switch off, and it doesn't feel safe to let anyone else carry it.
               </p>
           </div>
 
           <div className="bg-card border border-border rounded-xl p-7 sm:p-8">
-              <h3 className="text-[20px] font-extrabold text-foreground">The pull</h3>
+              <h3 className="text-[20px] font-extrabold text-foreground">It's working, and you can feel there's more</h3>
               <p className="mt-2 text-[15px] text-body leading-[1.7]">
-                It's working, and you can feel there's more.
+                Nothing is wrong, exactly. You can just feel a bigger version of this that you haven't reached yet.
               </p>
           </div>
         </div>
 
         <p className="mt-10 text-[18px] text-body text-center max-w-[820px] mx-auto leading-[1.7]">
-          It's the old operating system, the patterns and beliefs that got you here. It built what you have, and it also sets the ceiling.
+          It's the old operating system, the patterns and beliefs that got you here. It built what you have, and it's also what sets the ceiling.
         </p>
       </div>
     </section>
