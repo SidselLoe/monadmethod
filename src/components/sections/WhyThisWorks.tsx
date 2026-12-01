@@ -1,32 +1,32 @@
 const cards = [
   {
     heading: "The fog lifts",
-    body: "\"It's almost like a fog has been lifted away. It's just now it's me.\"",
+    body: "It's almost like a fog has been lifted away. It's just now it's me.",
     name: "Jessica",
   },
   {
     heading: "Your energy comes back",
-    body: "\"In 30 days my energy went from 1 to 9.\"",
+    body: "In 30 days my energy went from 1 to 9.",
     name: "Galeen",
   },
   {
     heading: "Years come down in a month",
-    body: "\"It's allowed me to bring down years and years of conditioning in a span of a month.\"",
+    body: "It's allowed me to bring down years and years of conditioning in a span of a month.",
     name: "Sabrina",
   },
   {
     heading: "The fuel comes back",
-    body: "\"Ten times more motivated. Before, I was completely directionless.\"",
+    body: "Ten times more motivated. Before, I was completely directionless.",
     name: "Brandon",
   },
   {
     heading: "You stop waiting",
-    body: "\"I was stuck before the month. Now I've restarted my project.\"",
+    body: "I was stuck before the month. Now I've restarted my project.",
     name: "Giacomo",
   },
   {
     heading: "It comes to you",
-    body: "\"Within that following week, three came to me. It wasn't like I had to do outreach.\"",
+    body: "Within that following week, three came to me. It wasn't like I had to do outreach.",
     name: "Bianca",
   },
 ];
@@ -47,7 +47,7 @@ const WhyThisWorks = () => {
             >
               <span
                 aria-hidden
-                className="block h-12 select-none text-[110px] font-extrabold leading-none text-mint-light"
+                className="block h-9 select-none font-playfair text-[64px] font-bold italic leading-none text-mint"
               >
                 {"\u201C"}
               </span>
