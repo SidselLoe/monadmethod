@@ -20,3 +20,7 @@
 - [x] Apply copy updates to The Monad Method, About, and Apply pages without changing layout, imagery, styling, form behavior, video, or publishing.
 
 - [x] Redesign About in the requested order and shared design system; preserve photos, links, book, carousel, and footer; verify desktop/mobile without publishing.
+
+- [x] Turn down the baked-in background blur on Brandon's photo so it matches the neighbouring cards.
+- [ ] Balance head sizes for Jenil, Sarah and Anthony in the "in their words" section on /the-method.
+- [ ] Fix Monad OS start wording: it starts every week, any day, not every Monday; rephrase the pricing line and remove "no timers".

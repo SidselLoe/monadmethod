@@ -1,8 +1,7 @@
 import { Play } from "lucide-react";
-import jenilPhoto from "@/assets/testimonials/jenil-thakker-founder-coinvise-earnkit.png";
-import sarahPhotoAsset from "@/assets/testimonials/sarah-montgomery-founder-infyos.jpeg.asset.json";
-const sarahPhoto = sarahPhotoAsset.url;
-import anthonyPhoto from "@/assets/testimonials/anthony-mcguire-founder.png";
+import jenilPhoto from "@/assets/testimonials/jenil-thakker-method-portrait.jpg";
+import sarahPhoto from "@/assets/testimonials/sarah-montgomery-method-portrait.jpg";
+import anthonyPhoto from "@/assets/testimonials/anthony-mcguire-method-portrait.jpg";
 
 const testimonials = [
   {
