@@ -16,7 +16,7 @@ const FinalCTA = () => {
           {/* Text */}
           <div className="flex-1 text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-extrabold text-foreground">
-              Your next chapter starts on a Monday
+              Your next chapter starts this week
             </h3>
             <p className="mt-3 text-[16px] text-foreground leading-[1.75]">
               {isFoundingRound()

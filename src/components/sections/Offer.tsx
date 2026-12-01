@@ -93,8 +93,8 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
               <p className="mt-4 text-[56px] sm:text-[72px] font-extrabold leading-none tracking-[-0.025em]">{formatPrice(step.price)}</p>
               <p className="mt-4 text-[16px] leading-[1.7] text-ink-foreground/85">
                 {founding
-                  ? `${FOUNDING_PLACES} places. Monad OS starts every Monday, and for this price your first Monday has to be ${LAST_2026_START} at the latest.`
-                  : "Monad OS starts every Monday."}
+                  ? `${FOUNDING_PLACES} places. You can start any week, and for this price you need to start by ${LAST_2026_START}.`
+                  : "You can start any week."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 {canBuyDirect() ? (
@@ -134,7 +134,7 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
                   </li>
                 );
               })}
-              <li className="pt-2 text-[13px] text-ink-foreground/70 leading-[1.6]">The increases are real, and there are no timers.</li>
+              <li className="pt-2 text-[13px] text-ink-foreground/70 leading-[1.6]">The price goes up on the dates above.</li>
             </ul>
           </div>
         </div>

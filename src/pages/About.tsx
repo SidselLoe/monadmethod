@@ -372,7 +372,7 @@ const About = () => {
           <div className="rounded-xl bg-ink text-ink-foreground p-8 sm:p-10 flex flex-col">
             <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-mint">Go all in</p>
             <h3 className="mt-3 text-[26px] font-extrabold leading-[1.25]">Start Monad OS</h3>
-            <p className="mt-3 text-[16px] text-ink-foreground/85 leading-[1.7] flex-1">30 days, one to one with me. It starts every Monday.</p>
+            <p className="mt-3 text-[16px] text-ink-foreground/85 leading-[1.7] flex-1">30 days, one to one with me. You can start any week.</p>
             <Link to="/" className="mt-7 self-start inline-flex bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors">
               See Monad OS
             </Link>

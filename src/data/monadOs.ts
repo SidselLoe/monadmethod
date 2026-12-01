@@ -43,7 +43,7 @@ export function priceSentence(now = new Date()) {
   const step = currentStep(now);
   const next = upcomingSteps(now)[0];
   if (isFoundingRound(now)) {
-    return `${formatPrice(step.price)} if you start in 2026. There are ${FOUNDING_PLACES} places at this price. Monad OS starts every Monday, and to get this price your first Monday has to be ${LAST_2026_START} at the latest.${next ? ` From 1 January it's ${formatPrice(next.price)}.` : ""}`;
+    return `${formatPrice(step.price)} if you start in 2026. There are ${FOUNDING_PLACES} places at this price. You can start any week, and to get this price you need to start by ${LAST_2026_START}.${next ? ` From 1 January it's ${formatPrice(next.price)}.` : ""}`;
   }
   return `${formatPrice(step.price)}.${next ? ` ${next.label} it's ${formatPrice(next.price)}.` : ""}`;
 }
@@ -55,7 +55,7 @@ export const TIME_COMMITMENT = "About 4 to 5 hours a week, including everything"
 export function faqs(now = new Date()): [string, string][] {
   const list: [string, string][] = [
     ["Do I need to be a founder?", "No. The people doing Monad OS right now are at a turning point: starting a business, leaving a career, going all in on a creative path, deciding what's next. What matters is that what you build comes from you, and that you're open to energy work."],
-    ["Can I just join, or do I need a call?", "You can join straight away. If you'd like to talk it through first, apply and book a 20-minute call with me. Either way, we start on a Monday."],
+    ["Can I just join, or do I need a call?", "You can join straight away. If you'd like to talk it through first, apply and book a 20-minute call with me. Either way, you can start any week."],
     ["Do I need to know my purpose?", "No. That's usually something the work surfaces, not something you bring to it."],
     ["Will you tell me what to do?", "No. I won't hand you a playbook. The work gets you back to your own judgment, so the decisions come from you, and they hold."],
     ["What's a Monad Activation?", "A live group session online, 90 minutes in total. For about an hour of it you lie down at home with your eyes closed, guided by music, while I work with your energy. There's nothing to learn and nothing to get right. The frequency does the work."],

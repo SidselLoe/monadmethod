@@ -9,10 +9,10 @@ const HowItWorks = () => {
         : "Apply with a few short questions, then book a 20-minute call with me so we can see if it's right for you.",
     ],
     [
-      "Starts every Monday",
+      "Starts every week",
       isFoundingRound()
-        ? `Pick the Monday that works for you. For the founding price, your first Monday has to be ${LAST_2026_START} at the latest.`
-        : "Pick the Monday that works for you.",
+        ? `Pick the week that works for you. For the founding price, you need to start by ${LAST_2026_START}.`
+        : "Pick the week that works for you.",
     ],
     ["Day one", "Your first workbook and our WhatsApp group are ready, and you can book your first activation and your first session."],
     [
