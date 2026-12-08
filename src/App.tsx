@@ -10,6 +10,7 @@ import TheMethod from "./pages/TheMethod.tsx";
 import Activations from "./pages/Activations";
 import MonadLTS from "./pages/MonadLTS.tsx";
 import MonadLTSApply from "./pages/MonadLTSApply.tsx";
+import MonadLTSPreview from "./pages/MonadLTSPreview";
 import About from "./pages/About.tsx";
 import Apply from "./pages/Apply.tsx";
 import ApplyBooked from "./pages/ApplyBooked.tsx";
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/activations" element={<Activations />} />
           <Route path="/monad-lts" element={<MonadLTS />} />
           <Route path="/monad-lts/apply" element={<MonadLTSApply />} />
+          <Route path="/monad-lts/preview" element={<MonadLTSPreview />} />
           <Route path="/about" element={<About />} />
           <Route path="/apply" element={<Apply />} />
           <Route path="/apply/booked" element={<ApplyBooked />} />
