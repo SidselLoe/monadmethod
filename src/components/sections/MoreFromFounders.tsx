@@ -77,7 +77,7 @@ const quoteCards = [
   },
 ];
 
-export const VideoCard = ({ name, company, vimeoId, localVideo, poster, cover, compact = false, small = false }: { name: string; company: string; vimeoId?: string; localVideo?: string; poster?: string; cover: string; compact?: boolean; small?: boolean }) => {
+export const VideoCard = ({ name, company, vimeoId, localVideo, poster, cover, compact = false, small = false, hideLabel = false, plainCover = false }: { name: string; company: string; vimeoId?: string; localVideo?: string; poster?: string; cover: string; compact?: boolean; small?: boolean; /** Hide the name and title overlay. */ hideLabel?: boolean; /** Show the cover at its natural framing, with no hover zoom. */ plainCover?: boolean }) => {
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
@@ -116,13 +116,13 @@ export const VideoCard = ({ name, company, vimeoId, localVideo, poster, cover, c
         />
       ) : (
         <>
-          <img src={cover} alt={`${name.replace('\n', ' ')} — ${company} — Monad Method testimonial`} className="testimonial-media absolute inset-0 w-full h-full object-cover" loading="lazy" />
-          <div className={`absolute inset-0 z-[2] flex items-end justify-end ${small ? "p-3" : "p-5"}`} style={{ background: "linear-gradient(transparent 0%, rgba(0,0,0,0.55) 100%)" }}>
+          <img src={cover} alt={`${name.replace('\n', ' ')} — ${company} — Monad Method testimonial`} className={`${plainCover ? "object-center" : "testimonial-media"} absolute inset-0 w-full h-full object-cover`} loading="lazy" />
+          {!hideLabel && <div className={`absolute inset-0 z-[2] flex items-end justify-end ${small ? "p-3" : "p-5"}`} style={{ background: "linear-gradient(transparent 0%, rgba(0,0,0,0.55) 100%)" }}>
             <div className="text-right">
               <p className={`${small ? "text-[13px]" : "text-lg"} font-semibold text-white leading-[1.2] whitespace-pre-line`}>{name}</p>
               <p className={`${small ? "text-[10px] leading-[1.3]" : "text-xs"} text-white/70`}>{company}</p>
             </div>
-          </div>
+          </div>}
           {/* Large centered Monad-style play button */}
           <div className="absolute inset-0 z-[3] flex items-center justify-center pointer-events-none">
             <div className={`relative ${small ? "w-10 h-10 md:w-12 md:h-12" : compact ? "w-14 h-14 md:w-16 md:h-16" : "w-20 h-20 md:w-24 md:h-24"} transition-transform duration-300 group-hover:scale-110`}>

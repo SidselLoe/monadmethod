@@ -60,6 +60,7 @@ const CaseStudy = () => (
                 poster={cs.mainVideo.cover}
                 cover={cs.mainVideo.cover}
                 compact
+                plainCover
               />
             </div>
 
@@ -97,6 +98,8 @@ const CaseStudy = () => (
                       poster={clip.cover}
                       cover={clip.cover}
                       small
+                      hideLabel
+                      plainCover
                     />
                     <p className="mt-3 text-[15px] font-semibold leading-[1.35] text-foreground">{clip.title}</p>
                   </li>
