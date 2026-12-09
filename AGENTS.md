@@ -5,4 +5,4 @@
 - Monad LTS applications live in the same `applications` table with `program = 'lts'` and notify via notify-application's `lts` stage, so Sidsel gets them through the same owner-email path as Monad OS.
 - Render split-weight page headings with an explicit ExtraBold lead span and Regular remainder so the visual hierarchy stays consistent without altering copy.
 - Keep `/monad-lts/preview` an unlisted, noindex copy of the Monad LTS page (no nav, footer or sitemap links); its added sections live in `src/components/sections/lts/` so the live page stays untouched.
-- Use `src/components/VideoCard.tsx` for film placeholders: with no `videoSrc` it is a static poster, so real films are added by passing a file path only.
+- Use the exported `VideoCard` from `src/components/sections/MoreFromFounders.tsx` for every testimonial or case study film, so all video cards share one look and play behavior; `/monad-lts/preview` case studies are entries in the data array in `src/components/sections/lts/CaseStudy.tsx`.

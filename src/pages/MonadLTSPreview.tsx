@@ -3,8 +3,8 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/sections/Footer";
 import MonadMark from "@/components/MonadMark";
 import usePageMeta from "@/hooks/usePageMeta";
-import SarahCaseStudy from "@/components/sections/lts/SarahCaseStudy";
-import PartnershipTestimonials from "@/components/sections/lts/PartnershipTestimonials";
+import RhythmOfWork from "@/components/sections/lts/RhythmOfWork";
+import CaseStudy from "@/components/sections/lts/CaseStudy";
 
 const cards = [
   { title: "The state keeps clearing", body: "The activations and the voice-note inquiry don't stop. As the business grows, the next level asks you to hold more, and the work keeps naming and clearing what's in the way before it becomes your next ceiling." },
@@ -67,8 +67,6 @@ const MonadLTSPreview = () => {
         </div>
       </section>
 
-      <SarahCaseStudy />
-
       <section className="bg-background py-16 md:py-[100px] px-4 sm:px-8">
         <div className="max-w-[1100px] mx-auto">
           <h2 className="text-[32px] md:text-[48px] font-normal text-foreground leading-[1.1] tracking-[-0.025em] text-center">
@@ -87,6 +85,10 @@ const MonadLTSPreview = () => {
           </div>
         </div>
       </section>
+
+      <RhythmOfWork />
+
+      <CaseStudy />
 
       <section className="bg-surface py-16 md:py-[100px] px-4 sm:px-8">
         <div className="max-w-[1100px] mx-auto">
@@ -117,8 +119,6 @@ const MonadLTSPreview = () => {
           </div>
         </div>
       </section>
-
-      <PartnershipTestimonials />
 
       <section className="bg-background py-16 md:py-[100px] px-4 sm:px-8">
         <div className="max-w-[820px] mx-auto text-center">
