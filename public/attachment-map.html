@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What's your attachment style, outside of love? The attachment map by Sidsel Løschenkohl</title>
-<meta name="description" content="Most people only know how they attach in relationships. In 9 questions and about 2 minutes, see how you attach to money, to work and to the people you build with, and the pattern underneath all three.">
-<meta property="og:title" content="What's your attachment style, outside of love?">
-<meta property="og:description" content="9 questions, about 2 minutes. See where you sit with love, money and work on the attachment map, and the pattern underneath it.">
+<title>Your attachment style doesn't stop at love. The attachment map by Sidsel Løschenkohl</title>
+<meta name="description" content="You might know how your attachment style shapes your love life. Do you know how it's shaping everything else? 9 questions, about 2 minutes.">
+<meta property="og:title" content="Your attachment style doesn't stop at love">
+<meta property="og:description" content="You might know how it shapes your love life. Do you know how it's shaping everything else? 9 questions, about 2 minutes.">
 <meta property="og:url" content="https://monadmethod.com/attachment-map">
 <meta property="og:image" content="https://monadmethod.com/og-image.png">
 <meta property="og:type" content="website">
@@ -133,8 +133,8 @@
   <div class="wrap hero">
     <svg class="mark up d1" role="img" aria-label="Monad"><use href="#monad"/></svg>
     <div class="label up d1"><span class="dot"></span>The attachment map</div>
-    <h1 class="up d2">What's your attachment style, outside of love?</h1>
-    <p class="sub up d3">Most people only know how they attach in relationships. In 9 questions and about 2 minutes, you'll see how you attach to money, to work and to the people you build with, and the pattern that's been running underneath all three.</p>
+    <h1 class="up d2">Your attachment style doesn't stop at love.</h1>
+    <p class="sub up d3">You might know how it shapes your love life. Do you know how it's shaping everything else? In 9 questions and about 2 minutes, see how it shows up in your money, your work and the people you build with, and the pattern that's been running underneath all of it.</p>
     <div class="up d4">
       <button class="btn" id="startBtn">Find my attachment style</button>
       <p class="note">No sign-up to start.</p>
@@ -547,11 +547,11 @@ function renderResult(r, fname){
   [...document.querySelectorAll('#resWrap .stag')].forEach((el,i)=>setTimeout(()=>el.classList.add('in'),110*i));
   setTimeout(()=>{ const d=document.querySelector('.map .dot'); if(d){ d.setAttribute('cx',d.dataset.x); d.setAttribute('cy',d.dataset.y); } }, 900);
 
-  const label = `My attachment style outside of love is ${quad.name}` + (r.primary && !r.mostlySecure ? `, with a ${P[r.primary].name} pattern underneath` : '') + '.';
+  const label = `My attachment style is ${quad.name}` + (r.primary && !r.mostlySecure ? `, with a ${P[r.primary].name} pattern underneath` : '') + '.';
   const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2000);};
   $('copyBtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(PAGE_URL);flash($('copyBtn'),'Copied');};
-  $('copyRes').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(`${label} Find yours: ${PAGE_URL}`);flash($('copyRes'),'Copied, paste it into your story');};
-  if($('nativeBtn')) $('nativeBtn').onclick=()=>navigator.share({title:"What's your attachment style, outside of love?",text:`${label} What's yours?`,url:PAGE_URL}).catch(()=>{});
+  $('copyRes').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(`${label} It doesn't stop at love. See how yours is shaping everything else: ${PAGE_URL}`);flash($('copyRes'),'Copied, paste it into your story');};
+  if($('nativeBtn')) $('nativeBtn').onclick=()=>navigator.share({title:"Your attachment style doesn't stop at love",text:`${label} What's yours?`,url:PAGE_URL}).catch(()=>{});
 }
 
 /* ---- Wire up ---- */
