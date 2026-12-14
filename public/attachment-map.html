@@ -7,8 +7,8 @@
 <meta name="description" content="Most people only know how they attach in relationships. In 9 questions and about 2 minutes, see how you attach to money, to work and to the people you build with, and the pattern underneath all three.">
 <meta property="og:title" content="What's your attachment style, outside of love?">
 <meta property="og:description" content="9 questions, about 2 minutes. See where you sit with love, money and work on the attachment map, and the pattern underneath it.">
-<meta property="og:url" content="https://www.monadmethod.com/attachment-map">
-<meta property="og:image" content="https://www.monadmethod.com/og-image.png">
+<meta property="og:url" content="https://monadmethod.com/attachment-map">
+<meta property="og:image" content="https://monadmethod.com/og-image.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="An interactive attachment style quiz. You answer nine short questions about love, money and work, one per screen, then see your pattern and your attachment style plotted as a dot on a four-quadrant map. Clean white page with teal accents, like a personality or attachment style quiz.">
@@ -161,8 +161,8 @@
   <div class="wrap capture fade">
     <svg class="mark" role="img" aria-label="Monad"><use href="#monad"/></svg>
     <div class="label"><span class="dot"></span>Your map is ready</div>
-    <h2>Where should I send your map?</h2>
-    <p>Your result opens on the next screen, and I'll email you a copy to come back to. Now and then I'll also write to you about what I'm seeing in this work, and you can unsubscribe whenever you like.</p>
+    <h2>Where can I reach you?</h2>
+    <p>Your map opens on the next screen. Now and then I'll write to you about what I'm seeing in this work, and you can unsubscribe whenever you like.</p>
     <form id="capForm" novalidate>
       <div>
         <label class="f" for="fname">First name</label>
@@ -174,7 +174,7 @@
       </div>
       <div class="err" id="err" role="alert"></div>
       <button class="btn teal" type="submit" id="capBtn" style="margin-top:0">See my result</button>
-      <p class="fine">I'll never share your email. Your answers are only used to send you your result and to write to you in a way that's actually relevant.</p>
+      <p class="fine">I'll never share your email. Your answers are only used so that what I write to you is actually relevant.</p>
     </form>
   </div>
 </section>
@@ -194,7 +194,7 @@
    ===================================================================== */
 const KIT_FORM_ID = "10329008";
 const BOOKING_URL = "https://luma.com/monadmethod";
-const PAGE_URL    = "https://www.monadmethod.com/attachment-map";
+const PAGE_URL    = "https://monadmethod.com/attachment-map";
 
 /* ---- The six patterns, and where each sits on the attachment map.
    a = attachment anxiety (needing it to come from outside)
@@ -497,7 +497,7 @@ const NEXT = `
       <p class="fine" style="margin-top:14px">300+ people have experienced the work.</p>
     </section>`;
 
-const DISC = `<p class="disc">This map is a reflection tool, built from the patterns I see in my work with clients and from attachment research. It isn't a diagnosis, and it isn't a substitute for medical or psychological care. A copy of your result is on its way to your inbox.</p>`;
+const DISC = `<p class="disc">This map is a reflection tool, built from the patterns I see in my work with clients and from attachment research. It isn't a diagnosis, and it isn't a substitute for medical or psychological care.</p>`;
 
 function renderResult(r, fname){
   const quad=Q[r.quad];
@@ -533,7 +533,8 @@ function renderResult(r, fname){
     ${patternBlocks}
     ${NEXT}
     <section class="stag">
-      <h3>Share it</h3>
+      <h3>Keep it, or share it</h3>
+      <p class="body" style="margin-bottom:16px">Take a screenshot of your map so you can come back to it, and if someone came to mind while you read this, send it to them.</p>
       <div class="share">
         <a class="pill" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}">LinkedIn</a>
         <button class="pill" type="button" id="copyBtn">Copy link</button>
