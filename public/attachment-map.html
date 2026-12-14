@@ -214,11 +214,11 @@ const P = {
 
 /* ---- Before the nine: where are you right now (the doors from ICP v3). Not scored. ---- */
 const DOORS = [
-  ["Same effort, same results, and the ceiling won't move.","plateau","same effort, same ceiling"],
-  ["New people, new situation, and the same thing keeps happening.","pattern","new people, same pattern"],
-  ["Everything runs through me and I can't switch off.","weight","everything running through you"],
-  ["It's working, and I can feel there's more I'm not reaching.","pull","the pull of something more"],
-  ["Something ended or ran out, and I'm in the after.","ended","the after of something ending"]
+  ["Same effort, same results, and the ceiling won't move.","plateau","You said you're putting in the same effort and the ceiling won't move."],
+  ["New people, new situation, and the same thing keeps happening.","pattern","You said the same thing keeps happening with new people."],
+  ["Everything runs through me and I can't switch off.","weight","You said everything runs through you and you can't switch off."],
+  ["It's working, and I can feel there's more I'm not reaching.","pull","You said it's working and you can feel there's more."],
+  ["Something ended or ran out, and I'm in the after.","ended","You said something has ended and you're in the after."]
 ];
 
 /* ---- Nine questions: three on love, three on money, three on work.
@@ -276,7 +276,7 @@ const QUESTIONS = [
       ["never quite enough, whatever the number says.","proving"],
       ["something I'd rather not look at too closely.","hiding"],
       ["like it's waiting for something to change before it can grow.","waiting"],
-      ["that it's already gone into the next idea.","scattering"],
+      ["like it's already spent on the next idea.","scattering"],
       ["mostly calm. It's information.","secure"]
     ]},
   { area:"work", label:"Work",
@@ -313,7 +313,7 @@ const Q = {
   secure:{name:"Secure", line:"It mostly lives in you.",
     body:"You can let people close and still feel like yourself, you can receive without owing, and you can ask without collapsing if the answer is no. That doesn't mean nothing is running you, it means the pattern underneath has less grip, and you can see it when it shows up."},
   anxious:{name:"Anxious", line:"You've been reaching for it outside.",
-    body:"Somewhere along the way you learned that safety, worth or the answer comes from someone or something else, so you give more, push more or wait for the sign, and when it doesn't come, you feel it everywhere, in love, in money and in how you work."},
+    body:"Somewhere along the way you learned that safety, worth or the answer comes from someone or something else, so you give more, push more or wait for the sign, and when it doesn't come, you feel it everywhere: in love, in money and in how you work."},
   avoidant:{name:"Avoidant", line:"You've been holding it all on your own.",
     body:"You learned early that relying on people wasn't safe, so you do it yourself, and it works, for a long time, until what you're building needs other people and something in you won't let them in."},
   disorganized:{name:"Disorganized", line:"You want it close, and it feels safer far away.",
@@ -487,7 +487,7 @@ function mapSVG(r){
   </svg>`;
 }
 
-function doorLine(){ const d=DOORS.find(x=>x[1]===door); return d ? `<p class="second stag">You came in at ${d[2]}, and this is what's been sitting underneath it.</p>` : ''; }
+function doorLine(){ const d=DOORS.find(x=>x[1]===door); return d ? `<p class="second stag">${d[2]} Here's what's been sitting underneath it.</p>` : ''; }
 
 const NEXT = `
     <section class="stag next">
@@ -507,7 +507,7 @@ function renderResult(r, fname){
   const patternHead = r.mostlySecure
     ? (p ? `<section class="stag"><h3>The pattern that's left</h3><p class="pattern">${P[r.primary].name}</p><p class="body">Most of your answers came from a secure place. What's left to clear is ${P[r.primary].name}, where ${p.second}.</p></section>` : '')
     : `<section class="stag"><h3>The pattern underneath it</h3><p class="pattern">${P[r.primary].name}</p><p class="line">${p.line}</p>
-       ${sec?`<p class="second">And close behind it, ${P[r.secondary].name}: ${sec.second}.</p>`:''}</section>`;
+       ${sec?`<p class="second">Your second pattern is ${P[r.secondary].name}: ${sec.second}.</p>`:''}</section>`;
 
   const patternBlocks = (p && !r.mostlySecure) ? `
     <section class="stag"><h3>The root</h3><p class="body">Underneath all six patterns is the same thing. Somewhere along the way you learned that what you need lives outside you, and for you that's been ${p.placed}, so you keep reaching for it out there, and every time you place something outside you, you place yourself outside of it. The work is clearing what taught you it was out there, so what you've been reaching for can come back. It was never missing.</p></section>
