@@ -25,6 +25,7 @@ import ShadowWork from "./pages/blog/ShadowWork.tsx";
 import Blog from "./pages/Blog.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Welcome from "./pages/Welcome.tsx";
+import AttachmentMap from "./pages/AttachmentMap.tsx";
 
 const queryClient = new QueryClient();
 
@@ -61,6 +62,7 @@ const App = () => (
           <Route path="/blog/letting-go" element={<LettingGo />} />
           <Route path="/blog/what-are-you-getting-from-staying-this-way" element={<StayingThisWay />} />
           <Route path="/blog/how-to-start-shadow-work" element={<ShadowWork />} />
+          <Route path="/attachment-map" element={<AttachmentMap />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="/welcome/:name" element={<Welcome />} />
           <Route path="*" element={<NotFound />} />

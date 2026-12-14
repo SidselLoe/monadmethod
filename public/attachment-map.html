@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's your attachment style, outside of love? The attachment map by Sidsel Løschenkohl</title>
+<meta name="description" content="Most people only know how they attach in relationships. In 9 questions and about 2 minutes, see how you attach to money, to work and to the people you build with, and the pattern underneath all three.">
+<meta property="og:title" content="What's your attachment style, outside of love?">
+<meta property="og:description" content="9 questions, about 2 minutes. See where you sit with love, money and work on the attachment map, and the pattern underneath it.">
+<meta property="og:url" content="https://www.monadmethod.com/attachment-map">
+<meta property="og:image" content="https://www.monadmethod.com/og-image.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="An interactive attachment style quiz. You answer nine short questions about love, money and work, one per screen, then see your pattern and your attachment style plotted as a dot on a four-quadrant map. Clean white page with teal accents, like a personality or attachment style quiz.">
+<meta name="description" content="9 questions, about 2 minutes. See the pattern you've been living from, and what's underneath it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF; --text:#1A1A1A; --teal:#7EC8C8; --teal-wash:#B2E5E5; --red:#FF3131;
+    --soft:rgba(26,26,26,0.72); --line:rgba(26,26,26,0.10); --radius:16px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--text);font-family:'Poppins','Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  body{min-height:100vh;overflow-x:hidden}
+  button{font-family:inherit;cursor:pointer}
+  a{color:inherit}
+  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
+  .screen{display:none;min-height:100vh;padding:72px 0 56px}
+  .screen.active{display:block}
+  .fade{transition:opacity .3s ease, transform .3s ease}
+  .fade.out{opacity:0;transform:translateY(8px)}
+
+  .mark{display:block;width:36px;height:36px;margin-bottom:40px}
+  .label{font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--text)}
+  .label .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:10px;vertical-align:1px}
+
+  /* Hero */
+  #hero{display:none;align-items:center}
+  #hero.active{display:flex}
+  .hero h1{font-size:clamp(40px,8vw,76px);font-weight:800;letter-spacing:-0.03em;line-height:1.04;margin:20px 0 24px}
+  .hero p.sub{font-size:clamp(17px,2.2vw,20px);line-height:1.6;color:var(--soft);max-width:520px}
+  .hero .note{font-size:14px;color:var(--soft);margin-top:16px}
+  .up{opacity:0;transform:translateY(14px);animation:up .7s ease forwards}
+  .d1{animation-delay:.05s}.d2{animation-delay:.18s}.d3{animation-delay:.31s}.d4{animation-delay:.44s}
+  @keyframes up{to{opacity:1;transform:none}}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border:none;border-radius:999px;background:var(--text);color:#fff;font-size:14px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-top:36px;transition:transform .15s ease, background .2s ease;text-decoration:none}
+  .btn:hover{transform:translateY(-1px)}
+  .btn.teal{background:var(--teal);color:var(--text)}
+  .btn:focus-visible,.opt:focus-visible,.back:focus-visible,.pill:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+  /* Progress */
+  .progress{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:10;display:none}
+  .progress.show{display:block}
+  .progress i{display:block;height:100%;width:0;background:var(--teal);box-shadow:0 0 12px rgba(126,200,200,.7);transition:width .4s ease}
+
+  /* Questions */
+  .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+  .count{font-size:13px;color:var(--soft)}
+  .qtext{font-size:clamp(24px,4vw,36px);font-weight:700;line-height:1.25;letter-spacing:-0.01em;margin-bottom:32px}
+  .opts{display:grid;gap:12px}
+  .opt{width:100%;text-align:left;min-height:56px;padding:16px 20px;border:1.5px solid var(--line);border-radius:var(--radius);background:#fff;color:var(--text);font-size:16px;line-height:1.5;transition:border-color .2s ease, background .2s ease}
+  .opt:hover{border-color:rgba(126,200,200,.8)}
+  .opt.sel{border-color:var(--teal);background:rgba(126,200,200,.12)}
+  .back{background:none;border:none;color:var(--soft);font-size:14px;margin-top:28px;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:4px}
+  .hint{font-size:15px;color:var(--soft);margin:-12px 0 28px;line-height:1.6}
+
+  /* Capture */
+  .capture h2{font-size:clamp(28px,5vw,44px);font-weight:800;letter-spacing:-0.02em;line-height:1.12;margin:20px 0 16px}
+  .capture p{font-size:17px;line-height:1.6;color:var(--soft);max-width:520px}
+  form{margin-top:32px;display:grid;gap:14px;max-width:460px}
+  label.f{font-size:13px;font-weight:600}
+  input{width:100%;min-height:52px;padding:0 18px;border:1.5px solid var(--line);border-radius:var(--radius);font:inherit;font-size:16px;color:var(--text);background:#fff;margin-top:6px}
+  input:focus{border-color:var(--teal)}
+  .err{color:var(--red);font-size:14px;min-height:20px}
+  .fine{font-size:13px;color:var(--soft);line-height:1.6}
+
+  /* Results */
+  .res h1{font-size:clamp(48px,10vw,88px);font-weight:800;letter-spacing:-0.03em;line-height:1;margin:16px 0 18px;color:var(--red)}
+  .res .line{font-size:clamp(20px,3vw,26px);font-weight:600;line-height:1.35;max-width:560px}
+  .res .second{font-size:17px;color:var(--soft);margin-top:14px;line-height:1.6}
+  .res .pattern{font-size:clamp(32px,6vw,48px);font-weight:800;letter-spacing:-0.02em;line-height:1.05;margin:0 0 12px}
+  .res section{margin-top:52px}
+  .res h3{font-size:12px;font-weight:600;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+  .res p.body{font-size:17px;line-height:1.75}
+  .bars{display:grid;gap:14px}
+  .bar{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;font-size:14px}
+  .bar .track{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+  .bar .fill{height:100%;width:0;border-radius:999px;background:rgba(26,26,26,.28);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+  .bar.p .fill{background:var(--teal)}
+  .bar.p span{font-weight:700}
+  ul.probably{list-style:none;display:grid;gap:14px}
+  ul.probably li{font-size:17px;line-height:1.6;padding-left:22px;position:relative}
+  ul.probably li:before{content:"";position:absolute;left:0;top:11px;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .aside{border-left:3px solid var(--teal);padding:4px 0 4px 20px;font-size:17px;line-height:1.7;font-style:italic}
+  .ask{background:rgba(178,229,229,.35);border-radius:var(--radius);padding:28px 26px;font-size:clamp(20px,3vw,24px);font-weight:600;line-height:1.4}
+  .ask small{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-top:12px}
+  .next p.body + .btn{margin-top:28px}
+  .share{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:14px;font-weight:600;color:var(--text);transition:border-color .2s ease;text-decoration:none;display:inline-flex;align-items:center}
+  .pill:hover{border-color:var(--teal)}
+  .map{display:block;width:100%;max-width:360px;height:auto;font-family:'Poppins',sans-serif}
+  .map .dot{transition:cx 1.4s cubic-bezier(.2,.8,.2,1), cy 1.4s cubic-bezier(.2,.8,.2,1)}
+  .disc{font-size:13px;color:var(--soft);line-height:1.6;margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+  .stag{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+  .stag.in{opacity:1;transform:none}
+
+  @media (max-width:480px){
+    .wrap{padding:0 20px}
+    .screen{padding:56px 0 40px}
+    .bar{grid-template-columns:84px 1fr;font-size:13px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.up,.stag{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"><i id="progressFill"></i></div>
+
+<!-- Monad mark: teal ring (13% stroke) with centered dot (21%) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="monad" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="43.5" fill="none" stroke="#7EC8C8" stroke-width="13"/>
+    <circle cx="50" cy="50" r="10.5" fill="#7EC8C8"/>
+  </symbol>
+</svg>
+
+<!-- HERO -->
+<main>
+<section class="screen active" id="hero">
+  <div class="wrap hero">
+    <svg class="mark up d1" role="img" aria-label="Monad"><use href="#monad"/></svg>
+    <div class="label up d1"><span class="dot"></span>The attachment map</div>
+    <h1 class="up d2">What's your attachment style, outside of love?</h1>
+    <p class="sub up d3">Most people only know how they attach in relationships. In 9 questions and about 2 minutes, you'll see how you attach to money, to work and to the people you build with, and the pattern that's been running underneath all three.</p>
+    <div class="up d4">
+      <button class="btn" id="startBtn">Find my attachment style</button>
+      <p class="note">No sign-up to start.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUESTIONS -->
+<section class="screen" id="quiz" aria-live="polite">
+  <div class="wrap fade" id="qWrap">
+    <div class="qtop">
+      <div class="label"><span class="dot"></span><span id="qLabel">The attachment map</span></div>
+      <div class="count" id="qCount">1 of 9</div>
+    </div>
+    <h2 class="qtext" id="qText"></h2>
+    <p class="hint" id="qHint">Go with the first answer, the one your body picks before your head starts arguing.</p>
+    <div class="opts" id="qOpts" role="group"></div>
+    <button class="back" id="backBtn">Back</button>
+  </div>
+</section>
+
+<!-- CAPTURE -->
+<section class="screen" id="capture">
+  <div class="wrap capture fade">
+    <svg class="mark" role="img" aria-label="Monad"><use href="#monad"/></svg>
+    <div class="label"><span class="dot"></span>Your map is ready</div>
+    <h2>Where should I send your map?</h2>
+    <p>Your result opens on the next screen, and I'll email you a copy to come back to. Now and then I'll also write to you about what I'm seeing in this work, and you can unsubscribe whenever you like.</p>
+    <form id="capForm" novalidate>
+      <div>
+        <label class="f" for="fname">First name</label>
+        <input id="fname" name="first_name" type="text" autocomplete="given-name">
+      </div>
+      <div>
+        <label class="f" for="email">Email</label>
+        <input id="email" name="email_address" type="email" autocomplete="email" required>
+      </div>
+      <div class="err" id="err" role="alert"></div>
+      <button class="btn teal" type="submit" id="capBtn" style="margin-top:0">See my result</button>
+      <p class="fine">I'll never share your email. Your answers are only used to send you your result and to write to you in a way that's actually relevant.</p>
+    </form>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="screen" id="result">
+  <div class="wrap res" id="resWrap"></div>
+</section>
+</main>
+
+<script>
+/* =====================================================================
+   SETUP: the only things to fill in before going live
+   KIT_FORM_ID: the number of the Kit form "Attachment map (lead magnet 1)". While it stays
+   the placeholder, answers are kept in the browser only, so the page can
+   be reviewed without adding anyone to the list.
+   ===================================================================== */
+const KIT_FORM_ID = "10329008";
+const BOOKING_URL = "https://luma.com/monadmethod";
+const PAGE_URL    = "https://www.monadmethod.com/attachment-map";
+
+/* ---- The six patterns, and where each sits on the attachment map.
+   a = attachment anxiety (needing it to come from outside)
+   v = attachment avoidance (keeping it, and people, at a distance)
+   Placement follows the research behind the patterns: Carrying, Waiting
+   and Proving lean anxious; Holding is compulsive self-reliance (avoidant);
+   Hiding and Scattering are push-pull (fearful, or disorganized). ---- */
+const P = {
+  proving:   {name:"Proving",    a:0.68, v:0.46},
+  holding:   {name:"Holding",    a:0.30, v:0.80},
+  carrying:  {name:"Carrying",   a:0.86, v:0.16},
+  waiting:   {name:"Waiting",    a:0.78, v:0.32},
+  hiding:    {name:"Hiding",     a:0.74, v:0.82},
+  scattering:{name:"Scattering", a:0.62, v:0.70},
+  secure:    {name:"Secure",     a:0.12, v:0.12}
+};
+
+/* ---- Before the nine: where are you right now (the doors from ICP v3). Not scored. ---- */
+const DOORS = [
+  ["Same effort, same results, and the ceiling won't move.","plateau","same effort, same ceiling"],
+  ["New people, new situation, and the same thing keeps happening.","pattern","new people, same pattern"],
+  ["Everything runs through me and I can't switch off.","weight","everything running through you"],
+  ["It's working, and I can feel there's more I'm not reaching.","pull","the pull of something more"],
+  ["Something ended or ran out, and I'm in the after.","ended","the after of something ending"]
+];
+
+/* ---- Nine questions: three on love, three on money, three on work.
+   Each offers four patterns and one secure answer. Every pattern appears six times. ---- */
+const AREAS = {love:"love and closeness", money:"money", work:"work and the people you work with"};
+const QUESTIONS = [
+  { area:"love", label:"Love",
+    q:"Someone you're close to goes quiet for a day. What happens in you?",
+    o:[
+      ["I go over what I might have done, and look for a way to make it up to them.","carrying"],
+      ["I can't really settle until I hear from them.","waiting"],
+      ["I pull back too, before they can.","hiding"],
+      ["I get busy and tell myself I don't need anything from anyone.","holding"],
+      ["I notice it, assume they're busy, and check in later.","secure"]
+    ]},
+  { area:"love", label:"Love",
+    q:"In your closest relationships, you tend to be",
+    o:[
+      ["the impressive one, the one who has it all together.","proving"],
+      ["the one who keeps a door open, just in case.","scattering"],
+      ["the one who gives, and keeps giving.","carrying"],
+      ["the one who keeps a part of yourself back.","hiding"],
+      ["yourself, most of the time, needs included.","secure"]
+    ]},
+  { area:"love", label:"Love",
+    q:"Someone wants to take care of you for a change. You",
+    o:[
+      ["say you're fine. It's easier to handle it yourself.","holding"],
+      ["let them, and secretly hope they'll tell you what to do next.","waiting"],
+      ["feel like you have to earn it first.","proving"],
+      ["enjoy it for a moment, then get restless.","scattering"],
+      ["let them, and enjoy it.","secure"]
+    ]},
+  { area:"money", label:"Money",
+    q:"Money comes in, more than usual. What do you feel?",
+    o:[
+      ["I think about who else I can spend it on.","carrying"],
+      ["Pressure. Now it has to happen again next month.","proving"],
+      ["I hold on to it tightly, just in case.","holding"],
+      ["A little guilty, like I'm not meant to have it.","hiding"],
+      ["Good. I let myself enjoy it, and I make a plan.","secure"]
+    ]},
+  { area:"money", label:"Money",
+    q:"You're setting your price, or asking for more money.",
+    o:[
+      ["I wait for someone to tell me what I'm worth.","waiting"],
+      ["I keep changing the number, and the offer with it.","scattering"],
+      ["I go lower than I should, so nobody feels uncomfortable.","carrying"],
+      ["I plan for every possible answer first, so nothing can catch me out.","holding"],
+      ["I name the number and let the other person have their reaction.","secure"]
+    ]},
+  { area:"money", label:"Money",
+    q:"When you open your bank account, the feeling is",
+    o:[
+      ["never quite enough, whatever the number says.","proving"],
+      ["something I'd rather not look at too closely.","hiding"],
+      ["like it's waiting for something to change before it can grow.","waiting"],
+      ["that it's already gone into the next idea.","scattering"],
+      ["mostly calm. It's information.","secure"]
+    ]},
+  { area:"work", label:"Work",
+    q:"Someone offers to take something off your plate.",
+    o:[
+      ["I say yes, then quietly redo it because it isn't quite right.","holding"],
+      ["I say no, they've got enough on and I don't want to be a burden.","carrying"],
+      ["I say no, because I don't want to look like I can't keep up.","proving"],
+      ["I say yes, and hope they'll tell me what to do with the rest too.","waiting"],
+      ["I say yes, explain what good looks like, and let it go.","secure"]
+    ]},
+  { area:"work", label:"Work",
+    q:"Bringing someone new into your work, a hire, a partner or a helper, feels",
+    o:[
+      ["exposing. They'd see how it all really works.","hiding"],
+      ["exciting, until I have to choose one person.","scattering"],
+      ["risky. Nobody does it the way I do.","holding"],
+      ["heavy, like I'd be responsible for their whole life.","carrying"],
+      ["like relief. I'd finally have help.","secure"]
+    ]},
+  { area:"work", label:"Work",
+    q:"You know exactly what your next step is. What happens?",
+    o:[
+      ["I take it straight away and add three more on top.","proving"],
+      ["I wait for a sign, or for someone to say it's the right time.","waiting"],
+      ["I tell myself it isn't ready, because doing it means being seen.","hiding"],
+      ["I find a different next step that feels more exciting.","scattering"],
+      ["I take it, even when it's uncomfortable.","secure"]
+    ]}
+];
+
+/* ---- Attachment quadrants ---- */
+const Q = {
+  secure:{name:"Secure", line:"It mostly lives in you.",
+    body:"You can let people close and still feel like yourself, you can receive without owing, and you can ask without collapsing if the answer is no. That doesn't mean nothing is running you, it means the pattern underneath has less grip, and you can see it when it shows up."},
+  anxious:{name:"Anxious", line:"You've been reaching for it outside.",
+    body:"Somewhere along the way you learned that safety, worth or the answer comes from someone or something else, so you give more, push more or wait for the sign, and when it doesn't come, you feel it everywhere, in love, in money and in how you work."},
+  avoidant:{name:"Avoidant", line:"You've been holding it all on your own.",
+    body:"You learned early that relying on people wasn't safe, so you do it yourself, and it works, for a long time, until what you're building needs other people and something in you won't let them in."},
+  disorganized:{name:"Disorganized", line:"You want it close, and it feels safer far away.",
+    body:"Part of you reaches for connection, help and being seen, and another part pulls back the moment it gets close, so you live in the push and pull. Researchers also call this fearful-avoidant, and it's very common in people who've had to grow up fast."}
+};
+function quadrant(a,v){ if(a<0.5 && v<0.5) return 'secure'; if(a>=0.5 && v<0.5) return 'anxious'; if(a<0.5 && v>=0.5) return 'avoidant'; return 'disorganized'; }
+
+/* ---- Pattern results (Sidsel's voice). `aside` only where it is her lived story. ---- */
+const R = {
+  proving:{ placed:"your worth",
+    line:"Your worth has been riding on what you produce.",
+    second:"your worth has been riding on what you produce",
+    read:"You probably know exactly how much you got done today, and you probably still went to bed feeling it wasn't enough. When something goes well, the good feeling lasts about an afternoon before the bar moves again, and rest only feels allowed once it's been earned, which, if you're honest, it never quite is.",
+    probably:["You feel guilty on a slow day, even when nothing needed doing.","You've hit goals that would have thrilled you a few years ago, and barely noticed.","Somewhere underneath, you're scared that if you stopped producing, you'd be nothing."],
+    cost:"It costs you the very thing you're working so hard for, because a body that never stops can't feel safe enough to receive what you've built, so the results come and nothing really lands.",
+    aside:"I know this one from the inside. For a long time my worth was my business, so every no felt like a verdict on me, and I kept gripping tighter.",
+    under:"Your worth was there before the first thing you ever built. It was never missing. The work is clearing whatever taught you to earn it, so you can feel that in your body as well as know it in your head.",
+    ask:"What would you let yourself have if you didn't have to earn it first?"},
+  holding:{ placed:"your safety",
+    line:"Everything has been running through you.",
+    second:"everything has been running through you",
+    read:"You're the one who remembers, catches, checks and fixes, and most of the time you're very good at it, which is exactly why it's so hard to put down. Even when someone offers to help, part of you is already planning how to redo it, and letting go feels less like relief and more like stepping onto a floor you're not sure will hold.",
+    probably:["You've said “it's faster if I just do it” more times than you can count.","You can't fully switch off, even on holiday, because something might need you.","If you let go and it didn't fall apart, you'd have to ask what you're for."],
+    cost:"What you build can only grow as far as you can hold, and right now you're holding all of it, so the ceiling is you, and your body carries the weight of that every single day.",
+    aside:"",
+    under:"The safety you've been creating by holding everything can live in your body instead, and it's yours to recover. When it comes back, you can put things down without bracing for the crash, and what you're building finally gets room to grow past you.",
+    ask:"What would you hand over this week if you knew it would hold?"},
+  carrying:{ placed:"the proof that you're loved",
+    line:"You've been giving from an empty cup.",
+    second:"you've been giving from an empty cup",
+    read:"You're the one people call, and you always pick up, and somewhere along the way your own needs slid to the bottom of the list so quietly that you stopped noticing they were there. Receiving help, money, or even a compliment feels awkward, so you turn it around and give it straight back.",
+    probably:["You know what everyone around you needs, and you'd struggle to say what you need.","Saying no feels selfish, so you say yes and feel it later.","Part of you believes that if you stopped helping, people would leave."],
+    cost:"When you can't receive, you can only pour out, and that's how capacity drains, slowly and politely, until there's nothing left for the life you actually want.",
+    aside:"Over-giving was how I tried to earn love for a long time, so I recognize this one instantly.",
+    under:"You're allowed to be on your own list. The care you keep handing out is meant to come back to you as well, and learning to let it in is the work.",
+    ask:"When did you last let someone take care of you without paying it back?"},
+  waiting:{ placed:"the answer",
+    line:"You've been waiting for the moment it finally starts.",
+    second:"you've been waiting for the moment it finally starts",
+    read:"You've done a lot of inner work, and you can feel that something is about to change, and yet you're still in the waiting room, waiting for the sign, the certainty, or the person who'll tell you it's time. The tools that used to work have gone quiet, and that's unsettling in a way that's hard to explain to anyone.",
+    probably:["You've been “about to start” for longer than you'd like to admit.","You'd love someone to just tell you what to do, so at least you'd know.","Part of you is still hoping someone will come and save you."],
+    cost:"Every month you wait for permission is a month your life runs on someone else's timing, and the certainty you're waiting for usually only shows up after you move.",
+    aside:"",
+    under:"The authority you keep looking for outside has been yours the whole time. No one is coming to save you, and I mean that as good news, because the person you're waiting for is you.",
+    ask:"What would you start tomorrow if you knew you couldn't choose wrong?"},
+  hiding:{ placed:"the permission to be seen",
+    line:"Being seen has felt safer to avoid.",
+    second:"being seen has felt safer to avoid",
+    read:"You're good at what you do and you show up in your work, but rarely quite as yourself, and when attention comes your way, part of you wants to shrink it before it gets too close. Hiding has kept you safe for a long time, which is why it doesn't feel like hiding, it feels like being sensible.",
+    probably:["You've written the post, the offer or the message, and not sent it.","Praise makes you a bit uncomfortable, so you move past it fast.","Somewhere underneath, you're scared that if people really saw you, they'd find you out."],
+    cost:"What you're building can only be received by people who can see you, so the hiding quietly caps the very thing you want most.",
+    aside:"For years I kept myself out of any room where I could actually be rejected, so I know how reasonable this feels from the inside.",
+    under:"Being seen is a state your nervous system either allows or it doesn't, so the hiding is an output, and you can't discipline your way out of it. When being visible feels safe in your body, showing up stops costing you so much.",
+    ask:"Where are you showing up, but not quite as yourself?"},
+  scattering:{ placed:"your certainty",
+    line:"Your energy has been spread across too many doors.",
+    second:"your energy has been spread across too many doors",
+    read:"You have more ideas than time, and every one of them is genuinely good, which is the problem, because choosing one means letting the others go, and that feels like losing something. So you start, and then something new pulls at you, and you start again.",
+    probably:["You have at least three half-built things you're still “going to get back to.”","When it gets hard or boring, a new idea shows up right on time.","Staying uncommitted means nothing you do can ever count as a real failure."],
+    cost:"Energy spread across every door can't build up behind any one of them, so you work hard and nothing quite gets enough weight to move.",
+    aside:"",
+    under:"Commitment gets lighter when your worth stops riding on getting it right. Choose one thing and give it enough of you to actually grow, and the other ideas will still be there when you look up.",
+    ask:"If you could only build one thing this year, which one already knows it's the one?"}
+};
+
+/* ---- State ---- */
+const answers = new Array(QUESTIONS.length).fill(null);
+let idx = -1, door = null, locked = false;
+const orders = QUESTIONS.map(q => shuffle(q.o.map((_,i)=>i)));
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const $ = id => document.getElementById(id);
+function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+  $('progress').classList.toggle('show', id==='quiz' || id==='capture');
+}
+
+function optButton(text, selected, onPick){
+  const b=document.createElement('button'); b.className='opt'; b.type='button'; b.textContent=text;
+  if(selected) b.classList.add('sel');
+  b.addEventListener('click',()=>{ if(locked) return; locked=true;
+    document.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); b.classList.add('sel');
+    setTimeout(onPick,400); });
+  return b;
+}
+
+function renderQ(){
+  const box=$('qOpts'); box.innerHTML='';
+  $('backBtn').style.visibility = idx===-1 ? 'hidden' : 'visible';
+  if(idx===-1){
+    $('qLabel').textContent='Before we start'; $('qCount').textContent='Not scored';
+    $('qText').textContent='Where are you right now?'; $('qHint').style.display='none';
+    $('progressFill').style.width='0%';
+    DOORS.forEach(d=>box.appendChild(optButton(d[0], door===d[1], ()=>{ door=d[1]; transition(()=>{idx=0;renderQ();}); })));
+    return;
+  }
+  const q=QUESTIONS[idx];
+  $('qLabel').textContent=q.label; $('qCount').textContent=(idx+1)+' of '+QUESTIONS.length;
+  $('qText').textContent=q.q; $('qHint').style.display = idx===0 ? '' : 'none';
+  $('progressFill').style.width=(idx/QUESTIONS.length*100)+'%';
+  orders[idx].forEach(oi=>box.appendChild(optButton(q.o[oi][0], answers[idx]===oi, ()=>{
+    answers[idx]=oi;
+    if(idx<QUESTIONS.length-1){ transition(()=>{idx++;renderQ();}); }
+    else { $('progressFill').style.width='100%'; show('capture'); locked=false; }
+  })));
+}
+function transition(fn){ const w=$('qWrap'); w.classList.add('out'); setTimeout(()=>{fn(); w.classList.remove('out'); locked=false;},180); }
+
+/* ---- Scoring ---- */
+function score(){
+  const s={proving:0,holding:0,carrying:0,waiting:0,hiding:0,scattering:0}; let secure=0, a=0, v=0;
+  const area={love:{n:0,t:0},money:{n:0,t:0},work:{n:0,t:0}};
+  QUESTIONS.forEach((q,i)=>{
+    const k=q.o[answers[i]][1]; const pt=P[k];
+    a+=pt.a; v+=pt.v; area[q.area].n++; area[q.area].t += pt.a+pt.v;
+    if(k==='secure') secure++; else s[k]++;
+  });
+  a/=QUESTIONS.length; v/=QUESTIONS.length;
+  // Tie-break on the money and work answers, where the pattern costs the most.
+  const late = k => QUESTIONS.slice(3).filter((q,j)=>q.o[answers[j+3]][1]===k).length/100;
+  const ranked=Object.keys(s).sort((x,y)=>(s[y]+late(y))-(s[x]+late(x)));
+  const strongest=Object.keys(area).sort((x,y)=>area[y].t-area[x].t)[0];
+  const primary = s[ranked[0]]>0 ? ranked[0] : null;
+  const secondary = s[ranked[1]]>0 ? ranked[1] : null;
+  return {s, ranked, a, v, quad:quadrant(a,v), secure, primary, secondary, strongest, mostlySecure: secure>=5 || !primary};
+}
+
+/* ---- Capture ---- */
+$('capForm').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const email=$('email').value.trim(), fname=$('fname').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $('err').textContent='That email doesn’t look quite right.'; $('email').focus(); return; }
+  $('err').textContent=''; $('capBtn').disabled=true; $('capBtn').textContent='One moment';
+  const r=score();
+  const payload={
+    email_address: email,
+    'fields[first_name]': fname,
+    'fields[pattern]': r.primary ? P[r.primary].name : 'Secure',
+    'fields[secondary_pattern]': r.secondary ? P[r.secondary].name : '',
+    'fields[attachment_style]': Q[r.quad].name,
+    'fields[strongest_area]': r.strongest,
+    'fields[door]': door || ''
+  };
+  try{
+    if(KIT_FORM_ID && KIT_FORM_ID!=="KIT_FORM_ID"){
+      await fetch('https://app.kit.com/forms/'+KIT_FORM_ID+'/subscriptions',{method:'POST',mode:'no-cors',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(payload).toString()});
+    } else { localStorage.setItem('attachmentmap_lead_'+Date.now(), JSON.stringify(payload)); }
+  }catch(err){ localStorage.setItem('attachmentmap_lead_'+Date.now(), JSON.stringify(payload)); }
+  renderResult(r, fname);
+});
+
+/* ---- The attachment map ---- */
+function mapSVG(r){
+  const S=300, pad=34, inner=S-pad*2;
+  const x=pad + r.v*inner, y=pad + (1-r.a)*inner;
+  const qn=(k,tx,ty)=>`<text x="${tx}" y="${ty}" font-size="12" font-weight="${r.quad===k?700:400}" fill="${r.quad===k?'#1A1A1A':'rgba(26,26,26,.5)'}" text-anchor="middle">${Q[k].name}</text>`;
+  return `<svg class="map" viewBox="0 0 ${S} ${S}" role="img" aria-label="Attachment map. Your result sits in ${Q[r.quad].name}.">
+    <rect x="${pad}" y="${pad}" width="${inner}" height="${inner}" rx="14" fill="#fff" stroke="rgba(26,26,26,.12)"/>
+    <rect x="${pad}" y="${pad+inner/2}" width="${inner/2}" height="${inner/2}" fill="rgba(178,229,229,.35)"/>
+    <line x1="${pad+inner/2}" y1="${pad}" x2="${pad+inner/2}" y2="${pad+inner}" stroke="rgba(26,26,26,.12)"/>
+    <line x1="${pad}" y1="${pad+inner/2}" x2="${pad+inner}" y2="${pad+inner/2}" stroke="rgba(26,26,26,.12)"/>
+    ${qn('anxious',pad+inner/4,pad+22)}${qn('disorganized',pad+inner*3/4,pad+22)}
+    ${qn('secure',pad+inner/4,pad+inner-12)}${qn('avoidant',pad+inner*3/4,pad+inner-12)}
+    <text x="${S/2}" y="${S-8}" font-size="11" fill="rgba(26,26,26,.6)" text-anchor="middle">Keeping it at a distance →</text>
+    <text x="12" y="${S/2}" font-size="11" fill="rgba(26,26,26,.6)" text-anchor="middle" transform="rotate(-90 12 ${S/2})">Needing it from outside →</text>
+    <circle class="dot" cx="${S/2}" cy="${S/2}" r="9" fill="#FF3131" data-x="${x.toFixed(1)}" data-y="${y.toFixed(1)}"/>
+  </svg>`;
+}
+
+function doorLine(){ const d=DOORS.find(x=>x[1]===door); return d ? `<p class="second stag">You came in at ${d[2]}, and this is what's been sitting underneath it.</p>` : ''; }
+
+const NEXT = `
+    <section class="stag next">
+      <h3>The next step</h3>
+      <p class="body">Seeing it is the first part. Feeling it shift is the second, and that happens in the body, where thinking can't reach, which is why I start everyone with an online energy activation, a guided, music-led session where you lie down, close your eyes, and let your system clear what it's been holding. You don't need to know how to do anything, you just show up.</p>
+      <a class="btn teal" href="${BOOKING_URL}" target="_blank" rel="noopener">Join the next activation</a>
+    </section>`;
+
+const DISC = `<p class="disc">This map is a reflection tool, built from the patterns I see in my work with clients and from attachment research. It isn't a diagnosis, and it isn't a substitute for medical or psychological care. A copy of your result is on its way to your inbox.</p>`;
+
+function renderResult(r, fname){
+  const quad=Q[r.quad];
+  const p = r.primary ? R[r.primary] : null, sec = r.secondary ? R[r.secondary] : null;
+  const who = fname ? esc(fname)+', your' : 'Your';
+  const head = `<h1 class="stag">${quad.name}</h1><p class="line stag">${quad.line}</p>`;
+  const patternHead = r.mostlySecure
+    ? (p ? `<section class="stag"><h3>The pattern that's left</h3><p class="pattern">${P[r.primary].name}</p><p class="body">Most of your answers came from a secure place. What's left to clear is ${P[r.primary].name}, where ${p.second}.</p></section>` : '')
+    : `<section class="stag"><h3>The pattern underneath it</h3><p class="pattern">${P[r.primary].name}</p><p class="line">${p.line}</p>
+       ${sec?`<p class="second">And close behind it, ${P[r.secondary].name}: ${sec.second}.</p>`:''}</section>`;
+
+  const patternBlocks = (p && !r.mostlySecure) ? `
+    <section class="stag"><h3>The root</h3><p class="body">Underneath all six patterns is the same thing. Somewhere along the way you learned that what you need lives outside you, and for you that's been ${p.placed}, so you keep reaching for it out there, and every time you place something outside you, you place yourself outside of it. The work is clearing what taught you it was out there, so what you've been reaching for can come back. It was never missing.</p></section>
+    <section class="stag"><h3>What I see</h3><p class="body">${p.read}</p></section>
+    <section class="stag"><h3>You probably</h3><ul class="probably">${p.probably.map(x=>`<li>${x}</li>`).join('')}</ul></section>
+    <section class="stag"><h3>What it's costing you</h3><p class="body">${p.cost}</p></section>
+    ${p.aside?`<section class="stag"><p class="aside">${p.aside}</p></section>`:''}
+    <section class="stag"><h3>What's underneath</h3><p class="body">${p.under}</p></section>
+    <section class="stag"><div class="ask">${p.ask}<small>Sit with this one tonight. Say your answer out loud if you can.</small></div></section>`
+  : `<section class="stag"><div class="ask">${p?p.ask:'Where in your life do you still brace, even when things are going well?'}<small>Sit with this one tonight. Say your answer out loud if you can.</small></div></section>`;
+
+  $('resWrap').innerHTML = `
+    <svg class="mark stag" role="img" aria-label="Monad"><use href="#monad"/></svg>
+    <div class="label stag"><span class="dot"></span>${who} attachment map</div>
+    ${head}
+    <section class="stag">
+      ${mapSVG(r)}
+      <p class="body" style="margin-top:20px">${quad.body}</p>
+      <p class="body" style="margin-top:14px">Yours shows up most in <b>${AREAS[r.strongest]}</b>. The same pattern runs everywhere, though, in how you love, how you hold money and how you let people help you build.</p>
+    </section>
+    ${doorLine()}
+    ${patternHead}
+    ${patternBlocks}
+    ${NEXT}
+    <section class="stag">
+      <h3>Share it</h3>
+      <div class="share">
+        <a class="pill" target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}">LinkedIn</a>
+        <button class="pill" type="button" id="copyBtn">Copy link</button>
+        <button class="pill" type="button" id="copyRes">Copy result for a story</button>
+        ${navigator.share?'<button class="pill" type="button" id="nativeBtn">Share</button>':''}
+      </div>
+    </section>
+    ${DISC}`;
+  show('result');
+  [...document.querySelectorAll('#resWrap .stag')].forEach((el,i)=>setTimeout(()=>el.classList.add('in'),110*i));
+  setTimeout(()=>{ const d=document.querySelector('.map .dot'); if(d){ d.setAttribute('cx',d.dataset.x); d.setAttribute('cy',d.dataset.y); } }, 900);
+
+  const label = `My attachment style outside of love is ${quad.name}` + (r.primary && !r.mostlySecure ? `, with a ${P[r.primary].name} pattern underneath` : '') + '.';
+  const flash=(b,t)=>{const o=b.textContent;b.textContent=t;setTimeout(()=>b.textContent=o,2000);};
+  $('copyBtn').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(PAGE_URL);flash($('copyBtn'),'Copied');};
+  $('copyRes').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(`${label} Find yours: ${PAGE_URL}`);flash($('copyRes'),'Copied, paste it into your story');};
+  if($('nativeBtn')) $('nativeBtn').onclick=()=>navigator.share({title:"What's your attachment style, outside of love?",text:`${label} What's yours?`,url:PAGE_URL}).catch(()=>{});
+}
+
+/* ---- Wire up ---- */
+$('startBtn').addEventListener('click',()=>{ show('quiz'); renderQ(); });
+$('backBtn').addEventListener('click',()=>{ if(idx>-1 && !locked){ locked=true; transition(()=>{idx--;renderQ();}); } });
+</script>
+</body>
+</html>
