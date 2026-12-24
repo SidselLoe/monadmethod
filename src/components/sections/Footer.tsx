@@ -56,7 +56,11 @@ const Footer = () => {
           <p className="text-[13px] text-mint">
             © Monad Studios Ltd 2026. All rights reserved.
           </p>
-          <div className="mt-3 flex items-center justify-center gap-0 text-[13px]">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-y-2 text-[13px]">
+            <a href="/attachment-map" className="text-mint hover:underline">The attachment map</a>
+            <span className="mx-2 text-mint/50">|</span>
+            <a href="/blog" className="text-mint hover:underline">Blog</a>
+            <span className="mx-2 text-mint/50">|</span>
             <a href="mailto:sidsel@loschenkohl.com" className="text-mint hover:underline">Contact</a>
             <span className="mx-2 text-mint/50">|</span>
             <a href="/privacy-policy" className="text-mint hover:underline">Privacy Policy</a>
