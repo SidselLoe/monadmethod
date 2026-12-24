@@ -4,27 +4,17 @@ import { useEffect, useRef, useState } from "react";
  * Why it's called the Monad, shown instead of explained.
  *
  * A dark sky of slowly turning galaxies. As the visitor scrolls, every star spirals in
- * and the sky becomes one sharp Monad symbol. Three lines change with it.
+ * and the sky becomes one sharp Monad symbol. One line stays with it throughout.
  *
- * With reduced motion switched on, the finished symbol and the three lines are shown still.
+ * With reduced motion switched on, the finished symbol and the line are shown still.
  */
 type Beat = { title: string; accent: string; body: string };
 
 const beats: Beat[] = [
   {
-    title: "Everything came from one",
-    accent: "one",
-    body: "The Pythagoreans called it the monad: the one that every number, and then everything else, unfolds from.",
-  },
-  {
     title: "The whole universe, mirrored in you",
     accent: "mirrored in you",
     body: "Leibniz wrote that every being reflects the entire universe from its own point of view. He called each one a monad.",
-  },
-  {
-    title: "It was never missing",
-    accent: "never missing",
-    body: "In this work, the monad is you.",
   },
 ];
 
