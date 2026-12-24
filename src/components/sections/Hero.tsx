@@ -1,11 +1,11 @@
 import rudiAvatar from "@/assets/testimonials/rudi-avatar.jpg";
-import jessicaAvatar from "@/assets/testimonials/jessica-cover-v2.jpg";
+import jessicaAvatar from "@/assets/testimonials/jessica-cover-v2.webp";
 import brandonAvatar from "@/assets/testimonials/brandon-cover.jpg";
-import ellaAvatar from "@/assets/testimonials/ella-cane-founder.png";
+import ellaAvatar from "@/assets/testimonials/ella-cane-founder.webp";
 import alexandraAvatar from "@/assets/testimonials/alexandra-cover.jpg";
 import AnimatedFounderCount from "@/components/AnimatedFounderCount";
 import SplitHeading from "@/components/SplitHeading";
-import { FOUNDING_PLACES, bonusOpen, currentStep, formatPrice, isFoundingRound } from "@/data/monadOs";
+import { currentStep, deadlineLabel, formatPrice, timeLeftLabel } from "@/data/monadOs";
 
 const APPLY_URL = "/apply";
 
@@ -18,16 +18,17 @@ const avatars = [
 ];
 
 const Hero = () => {
+  const deadline = deadlineLabel();
   return (
     <section className="bg-background pt-[170px] pb-[120px] px-8">
       <div className="max-w-[1100px] mx-auto text-center">
-        {isFoundingRound() && (
+        {deadline && (
           <a
             href="#offer"
-            className="inline-flex items-center gap-2 mb-10 rounded-full border border-border bg-mint-light px-4 py-1.5 text-[13px] text-foreground hover:border-[#7ec8c8] transition-colors"
+            className="inline-flex flex-wrap items-center justify-center gap-x-2 mb-10 rounded-full border border-border bg-mint-light px-4 py-1.5 text-[13px] text-foreground hover:border-[#7ec8c8] transition-colors"
           >
-            <span className="font-extrabold">{FOUNDING_PLACES} places at {formatPrice(currentStep().price)}</span>
-            <span>for anyone starting in 2026{bonusOpen() ? ", plus a bonus until 11 November" : ""}</span>
+            <span className="font-extrabold">{formatPrice(currentStep().price)} until {deadline}</span>
+            <span>{timeLeftLabel()}</span>
           </a>
         )}
 

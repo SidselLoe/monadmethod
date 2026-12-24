@@ -2,11 +2,12 @@ import MonadMark from "@/components/MonadMark";
 import {
   ACTIVATION_PRICE,
   ACTIVATIONS_PER_MONTH,
-  FOUNDING_PLACES,
-  LAST_2026_START,
-  PAYMENT_LINKS,
-  PRICE_STEPS,
   canBuyDirect,
+  deadlineLabel,
+  paymentLink,
+  stepStartLabel,
+  timeLeftLabel,
+  upcomingSteps,
   TIME_COMMITMENT,
   bonusOpen,
   currentStep,
@@ -41,6 +42,8 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
   const step = currentStep();
   const founding = isFoundingRound();
   const bonus = bonusOpen();
+  const deadline = deadlineLabel();
+  const later = upcomingSteps();
 
   return (
     <section id="offer" className="bg-background py-[100px] px-8 scroll-mt-20">
@@ -88,19 +91,17 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 items-center">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-foreground/70">
-                {founding ? "Founding round" : "Investment"}
+                {founding ? "Founding price" : "Investment"}
               </p>
               <p className="mt-4 text-[56px] sm:text-[72px] font-extrabold leading-none tracking-[-0.025em]">{formatPrice(step.price)}</p>
               <p className="mt-4 text-[16px] leading-[1.7] text-ink-foreground/85">
-                {founding
-                  ? `${FOUNDING_PLACES} places. You can start any week, and for this price you need to start by ${LAST_2026_START}.`
-                  : "You can start any week."}
+                {deadline ? `Join by ${deadline} for this price. You can start any week.` : "You can start any week."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
                 {canBuyDirect() ? (
                   <>
                     <a
-                      href={PAYMENT_LINKS.full}
+                      href={paymentLink()}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors"
@@ -122,19 +123,20 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
               </div>
             </div>
             <ul className="space-y-3">
-              {PRICE_STEPS.map((s) => {
-                const active = s === step;
-                return (
-                  <li
-                    key={s.label}
-                    className={`flex items-center justify-between rounded-lg px-5 py-4 ${active ? "bg-ink-foreground text-ink" : "border border-ink-foreground/20 text-ink-foreground/70"}`}
-                  >
-                    <span className="text-[15px] font-semibold">{s.label === "Start in 2026" ? "Start by 28 December" : s.label}</span>
-                    <span className="text-[18px] font-extrabold">{formatPrice(s.price)}</span>
-                  </li>
-                );
-              })}
-              <li className="pt-2 text-[13px] text-ink-foreground/70 leading-[1.6]">The price goes up on the dates above.</li>
+              <li className="flex items-center justify-between rounded-lg bg-ink-foreground px-5 py-4 text-ink">
+                <span className="text-[15px] font-semibold">
+                  {deadline ? `Until ${deadline}` : "Now"}
+                  {deadline && <span className="ml-2 font-normal text-ink/60">{timeLeftLabel()}</span>}
+                </span>
+                <span className="text-[18px] font-extrabold">{formatPrice(step.price)}</span>
+              </li>
+              {later.map((s) => (
+                <li key={s.price} className="flex items-center justify-between rounded-lg border border-ink-foreground/20 px-5 py-4 text-ink-foreground/70">
+                  <span className="text-[15px] font-semibold">From {stepStartLabel(s)}</span>
+                  <span className="text-[18px] font-extrabold">{formatPrice(s.price)}</span>
+                </li>
+              ))}
+              {later.length > 0 && <li className="pt-2 text-[13px] text-ink-foreground/70 leading-[1.6]">The price goes up on the dates above.</li>}
             </ul>
           </div>
         </div>

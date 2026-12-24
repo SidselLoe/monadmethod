@@ -10,15 +10,16 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TablesInsert } from "@/integrations/supabase/types";
 import brandonPhoto from "@/assets/testimonials/brandon-cover.jpg";
 import alexandraPhoto from "@/assets/testimonials/alexandra-cover.jpg";
-import biancaPhoto from "@/assets/testimonials/bianca-polizzi-founder-polizzi-media.png";
-import jessicaPhoto from "@/assets/testimonials/jessica-cover-v2.jpg";
-import antonPhoto from "@/assets/testimonials/anton-rytter-founder.png";
+import biancaPhoto from "@/assets/testimonials/bianca-polizzi-founder-polizzi-media.webp";
+import jessicaPhoto from "@/assets/testimonials/jessica-cover-v2.webp";
+import antonPhoto from "@/assets/testimonials/anton-rytter-founder.webp";
 import AnimatedFounderCount from "@/components/AnimatedFounderCount";
 import MonadMark from "@/components/MonadMark";
-import sidselPhoto from "@/assets/sidsel-photo.jpg";
+import sidselPhoto from "@/assets/sidsel-photo.webp";
 import closingSea from "@/assets/apply-closing-sea.jpg";
 import Offer from "@/components/sections/Offer";
-import { FOUNDING_PLACES, bonusOpen, currentStep, faqs, formatPrice, isFoundingRound } from "@/data/monadOs";
+import { faqs, offerLine } from "@/data/monadOs";
+import Navigation from "@/components/Navigation";
 
 const VSL_EMBED_URL = "https://fast.wistia.net/embed/iframe/zzzwlio10p?videoFoam=true&playerColor=111111";
 const CALENDLY_URL = "https://calendly.com/sidselloschenkohl/monad-discovery";
@@ -221,11 +222,11 @@ const Apply = () => {
   };
 
   return <div className="min-h-screen bg-background font-sans text-foreground">
+    <Navigation ctaHref="#offer" />
     <main>
-      <section className={`${sectionClass} bg-background pt-10 sm:pt-14`}>
+      <section className={`${sectionClass} bg-background pt-[130px] sm:pt-[150px]`}>
         <div className="mx-auto max-w-[1100px] text-center">
-          <MonadMark className="mx-auto h-12 w-12 text-mint" />
-          <h1 className="mx-auto mt-14 max-w-[1100px] text-[40px] font-normal leading-none tracking-[-0.025em] text-foreground md:text-[72px]"><span className="font-extrabold">The meaning ceiling:</span><br />why the drive that got you here stops working</h1>
+          <h1 className="mx-auto max-w-[1100px] text-[40px] font-normal leading-none tracking-[-0.025em] text-foreground md:text-[72px]"><span className="font-extrabold">The meaning ceiling:</span><br />why the drive that got you here stops working</h1>
           <p className="mx-auto mt-6 max-w-[640px] text-[20px] font-normal leading-[1.7] text-foreground">You've outgrown the way you've been operating. Here's what changes when you clear it.</p>
           <div className="mt-14 text-center text-[22px] leading-[1.35] text-foreground"><span className="font-extrabold">01</span> <span className="font-normal">Watch the video</span></div>
           <div className="mx-auto mt-6 aspect-video w-full max-w-[800px] overflow-hidden rounded-2xl bg-ink">
@@ -282,7 +283,7 @@ const Apply = () => {
 
       <section className={`${sectionClass} bg-background`}><div className="mx-auto max-w-[760px]"><SectionLabel>Questions</SectionLabel><h2 className={headingClass}><span className="font-extrabold">Everything you need</span> to know</h2><Accordion type="single" collapsible className="mt-10 border-t border-border">{faqs().map(([question, answer], index) => <AccordionItem key={question} value={`faq-${index}`} className="border-b border-border"><AccordionTrigger className="group py-6 text-left text-[20px] font-semibold leading-[1.35] text-foreground hover:no-underline [&>svg]:hidden">{question}<span aria-hidden="true" className="ml-4 shrink-0 text-[28px] font-normal leading-none text-mint group-data-[state=open]:hidden">+</span><span aria-hidden="true" className="ml-4 hidden shrink-0 text-[28px] font-normal leading-none text-mint group-data-[state=open]:block">−</span></AccordionTrigger><AccordionContent className={`${bodyClass} pb-6`}>{answer}</AccordionContent></AccordionItem>)}</Accordion></div></section>
 
-      <section className={`${sectionClass} relative min-h-[680px] overflow-hidden text-center`}><img src={closingSea} alt="Calm sea at dawn" className="absolute inset-0 h-full w-full object-cover" loading="lazy" width={1920} height={1080} /><span className="absolute inset-0 bg-image-overlay-strong" /><div className="relative mx-auto flex min-h-[536px] max-w-[800px] flex-col items-center justify-center"><p className="mb-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-foreground">Limited availability</p><h2 className="text-center text-[32px] font-normal leading-[1.1] tracking-[-0.025em] text-ink-foreground sm:text-[48px]"><span className="font-extrabold">Same you,</span><br />same results</h2><p className="mx-auto mt-7 max-w-[600px] text-[18px] font-normal leading-[1.7] text-ink-foreground">{isFoundingRound() ? `A new result needs a new you. ${FOUNDING_PLACES} places at ${formatPrice(currentStep().price)} for anyone who starts in 2026.${bonusOpen() ? " Sign up by 11 November and three more months of activations are on me." : ""}` : "A new result needs a new you. Monad OS works with a small number of people at a time."}</p><div className="mt-9"><ApplyLink>APPLY NOW</ApplyLink></div></div></section>
+      <section className={`${sectionClass} relative min-h-[680px] overflow-hidden text-center`}><img src={closingSea} alt="Calm sea at dawn" className="absolute inset-0 h-full w-full object-cover" loading="lazy" width={1920} height={1080} /><span className="absolute inset-0 bg-image-overlay-strong" /><div className="relative mx-auto flex min-h-[536px] max-w-[800px] flex-col items-center justify-center"><p className="mb-6 text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-foreground">Limited availability</p><h2 className="text-center text-[32px] font-normal leading-[1.1] tracking-[-0.025em] text-ink-foreground sm:text-[48px]"><span className="font-extrabold">Same you,</span><br />same results</h2><p className="mx-auto mt-7 max-w-[600px] text-[18px] font-normal leading-[1.7] text-ink-foreground">{`A new result needs a new you. ${offerLine()}`}</p><div className="mt-9"><ApplyLink>APPLY NOW</ApplyLink></div></div></section>
     </main>
     <footer className="bg-background px-4 py-8 text-center text-[14px] font-normal text-foreground/70">© Monad Studios Ltd 2026 · <a href="/privacy-policy" className="hover:underline">Privacy</a> · <a href="/terms-of-service" className="hover:underline">Terms</a></footer>
   </div>;

@@ -63,14 +63,23 @@ const Navigation = ({
           </a>
         </div>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="md:hidden p-2 text-foreground"
-          aria-label="Toggle menu"
-        >
-          {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        {/* Mobile: the CTA stays in the fixed header, next to the menu */}
+        <div className="md:hidden flex items-center gap-1">
+          <a
+            href={ctaHref}
+            {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            className="bg-accent text-accent-foreground text-[11px] font-semibold uppercase tracking-wide px-4 py-2.5 rounded-full hover:bg-accent/90 transition-colors whitespace-nowrap"
+          >
+            {ctaLabel}
+          </a>
+          <button
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="p-2 text-foreground"
+            aria-label="Toggle menu"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile dropdown */}
@@ -86,14 +95,6 @@ const Navigation = ({
               {link.label}
             </Link>
           ))}
-          <a
-            href={ctaHref}
-            {...(ctaExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            onClick={() => setMobileOpen(false)}
-            className="mt-2 bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-wide px-6 py-3 rounded-full hover:bg-accent/90 transition-colors text-center"
-          >
-            {ctaLabel}
-          </a>
         </div>
       )}
     </nav>

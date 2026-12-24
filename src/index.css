@@ -234,3 +234,27 @@ button.bg-background.rounded-full:active {
   color: hsl(var(--foreground));
   font-weight: 600;
 }
+
+/* The method loop: one continuous ring with a single light traveling around it. */
+.method-loop-ring {
+  border: 2px solid hsl(var(--mint));
+}
+.method-loop-light {
+  background: conic-gradient(
+    from 0deg,
+    hsl(var(--mint) / 0) 0deg,
+    hsl(var(--mint) / 0) 150deg,
+    hsl(var(--mint) / 0.35) 250deg,
+    hsl(var(--mint)) 352deg,
+    hsl(var(--mint) / 0) 360deg
+  );
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  will-change: transform;
+}
+.method-loop-glow {
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 26px), #000 calc(100% - 14px), #000 calc(100% - 8px), transparent 100%);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 26px), #000 calc(100% - 14px), #000 calc(100% - 8px), transparent 100%);
+  filter: blur(7px);
+  opacity: 0.55;
+}

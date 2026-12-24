@@ -1,4 +1,4 @@
-import headshotPhoto from "@/assets/sidsel-headshot.jpg";
+import headshotPhoto from "@/assets/sidsel-headshot.webp";
 const MethodOrigin = () => {
   return (
     <section className="bg-surface py-[100px] px-8">

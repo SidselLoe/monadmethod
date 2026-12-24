@@ -1,4 +1,4 @@
-import { LAST_2026_START, bonusOpen, canBuyDirect, isFoundingRound } from "@/data/monadOs";
+import { bonusOpen, canBuyDirect, currentStep, deadlineLabel, formatPrice } from "@/data/monadOs";
 
 const HowItWorks = () => {
   const steps: [string, string][] = [
@@ -10,8 +10,8 @@ const HowItWorks = () => {
     ],
     [
       "Starts every week",
-      isFoundingRound()
-        ? `Pick the week that works for you. For the founding price, you need to start by ${LAST_2026_START}.`
+      deadlineLabel()
+        ? `Pick the week that works for you. Join by ${deadlineLabel()} and it's ${formatPrice(currentStep().price)}.`
         : "Pick the week that works for you.",
     ],
     ["Day one", "Your first workbook and our WhatsApp group are ready, and you can book your first activation and your first session."],

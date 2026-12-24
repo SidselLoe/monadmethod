@@ -1,7 +1,7 @@
 import { useState, useRef } from "react";
-import biancaCover from "@/assets/testimonials/bianca-polizzi-founder-polizzi-media.png";
+import biancaCover from "@/assets/testimonials/bianca-polizzi-founder-polizzi-media.webp";
 import brandonCover from "@/assets/testimonials/brandon-cover.jpg";
-import jessicaCover from "@/assets/testimonials/jessica-cover-v2.jpg";
+import jessicaCover from "@/assets/testimonials/jessica-cover-v2.webp";
 import sarahPhotoAsset from "@/assets/testimonials/sarah-montgomery-founder-infyos.jpeg.asset.json";
 const sarahPhoto = sarahPhotoAsset.url;
 import rudiPhoto from "@/assets/testimonials/rudi-avatar.jpg";

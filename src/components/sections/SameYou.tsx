@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MethodLoop from "@/components/sections/MethodLoop";
 const parts = [
   {
     label: "Monad Activations",
@@ -34,20 +35,9 @@ const SameYou = () => {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
-          {parts.map((p) => (
-            <div
-              key={p.title}
-              className="bg-card border border-border rounded-xl p-8 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7ec8c8]"
-            >
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground/70">{p.label}</p>
-              <h3 className="mt-3 text-[20px] font-extrabold text-foreground">{p.title}</h3>
-              <p className="mt-3 text-[15px] text-body leading-[1.7]">{p.body}</p>
-            </div>
-          ))}
-        </div>
+        <MethodLoop parts={parts} />
 
-        <p className="mt-12 text-[22px] sm:text-[26px] text-foreground text-center leading-[1.4]">
+        <p className="mt-4 text-[22px] sm:text-[26px] text-foreground text-center leading-[1.4]">
           <span className="font-extrabold">The answers come from you.</span> My role is to hold up the mirror.
         </p>
         <p className="mt-6 text-center">

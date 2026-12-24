@@ -1,4 +1,4 @@
-import headshotPhoto from "@/assets/sidsel-headshot.jpg";
+import headshotPhoto from "@/assets/sidsel-headshot.webp";
 import { Link } from "react-router-dom";
 import { ReactNode } from "react";
 import Navigation from "@/components/Navigation";

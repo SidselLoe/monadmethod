@@ -1,4 +1,4 @@
-import { FOUNDING_PLACES, bonusOpen, currentStep, formatPrice, isFoundingRound } from "@/data/monadOs";
+import { offerLine } from "@/data/monadOs";
 import MonadMark from "@/components/MonadMark";
 
 const APPLY_URL = "/apply";
@@ -19,9 +19,7 @@ const FinalCTA = () => {
               Your next chapter starts this week
             </h3>
             <p className="mt-3 text-[16px] text-foreground leading-[1.75]">
-              {isFoundingRound()
-                ? `${FOUNDING_PLACES} places at ${formatPrice(currentStep().price)} for anyone who starts in 2026.${bonusOpen() ? " Sign up by 11 November and three more months of activations are on me." : ""}`
-                : `Monad OS, 30 days one to one with me, ${formatPrice(currentStep().price)}.`}
+              {offerLine()}
             </p>
           </div>
 

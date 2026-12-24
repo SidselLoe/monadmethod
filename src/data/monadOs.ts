@@ -3,26 +3,23 @@
 
 export const ACTIVATION_PRICE = 44; // £ per live group activation on Luma
 export const ACTIVATIONS_PER_MONTH = 10;
-export const FOUNDING_PLACES = 11;
-export const LAST_2026_START = "28 December";
-
-// Stripe payment link. Paste it in to switch on the "Join now" buttons.
-// While empty, every button goes to /apply instead.
-export const PAYMENT_LINKS = {
-  full: "https://buy.stripe.com/5kQfZg8nef9Z7c80yU9oc00", // £1,500, Stripe limits it to 11 payments
-};
-export const canBuyDirect = () => Boolean(PAYMENT_LINKS.full);
-
 // Midnight at the end of Wednesday 11 November, London time (GMT in November).
 const BONUS_DEADLINE = new Date("2026-11-12T00:00:00Z");
 
-type PriceStep = { label: string; price: number; from: Date; note?: string };
+// The price ladder. Each step starts at midnight London time on its `from` date,
+// and everything on the site (hero, offer, FAQ, closing band, apply page) reads from it.
+// `paymentLink` is the Stripe link for THAT price. While a step has no link,
+// every "Join now" button goes to /apply instead, so nobody is charged an old price.
+type PriceStep = { price: number; from: Date; paymentLink: string; founding?: boolean };
 
 export const PRICE_STEPS: PriceStep[] = [
-  { label: "Start in 2026", price: 1500, from: new Date("2000-01-01T00:00:00Z"), note: `${FOUNDING_PLACES} places` },
-  { label: "From 1 January", price: 2000, from: new Date("2027-01-01T00:00:00Z") },
-  { label: "From 1 February", price: 2500, from: new Date("2027-02-01T00:00:00Z") },
+  { price: 1500, from: new Date("2000-01-01T00:00:00Z"), paymentLink: "https://buy.stripe.com/5kQfZg8nef9Z7c80yU9oc00", founding: true },
+  { price: 2000, from: new Date("2027-01-01T00:00:00Z"), paymentLink: "" }, // paste the £2,000 Stripe link here
+  { price: 2500, from: new Date("2027-02-01T00:00:00Z"), paymentLink: "" }, // paste the £2,500 Stripe link here
 ];
+
+const DAY = 24 * 60 * 60 * 1000;
+const longDate = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/London" });
 
 export const formatPrice = (value: number) => `£${value.toLocaleString("en-GB")}`;
 
@@ -34,18 +31,47 @@ export function upcomingSteps(now = new Date()) {
   return PRICE_STEPS.filter((step) => step.from > now);
 }
 
-export const isFoundingRound = (now = new Date()) => currentStep(now) === PRICE_STEPS[0];
+export const nextStep = (now = new Date()) => upcomingSteps(now)[0];
+export const isFoundingRound = (now = new Date()) => Boolean(currentStep(now).founding);
 export const bonusOpen = (now = new Date()) => now < BONUS_DEADLINE;
+
+export const paymentLink = (now = new Date()) => currentStep(now).paymentLink;
+export const canBuyDirect = (now = new Date()) => Boolean(paymentLink(now));
+
+/** Date a step starts, e.g. "1 January". */
+export const stepStartLabel = (step: PriceStep) => longDate(step.from);
+
+/** Last day of the current price, e.g. "31 December". Null once the ladder has finished. */
+export function deadlineLabel(now = new Date()) {
+  const next = nextStep(now);
+  return next ? longDate(new Date(next.from.getTime() - DAY)) : null;
+}
+
+/** "7 days left", "Ends tomorrow", "Ends today". Null once the ladder has finished. */
+export function timeLeftLabel(now = new Date()) {
+  const next = nextStep(now);
+  if (!next) return null;
+  const days = Math.floor((next.from.getTime() - now.getTime()) / DAY);
+  if (days <= 0) return "Ends today";
+  if (days === 1) return "Ends tomorrow";
+  return `${days} days left`;
+}
+
+/** One line for bands and closing sections. */
+export function offerLine(now = new Date()) {
+  const step = currentStep(now);
+  const next = nextStep(now);
+  if (!next) return `Monad OS, 30 days one to one with me, ${formatPrice(step.price)}.`;
+  return `${formatPrice(step.price)} when you join by ${deadlineLabel(now)}. From ${stepStartLabel(next)} it's ${formatPrice(next.price)}.`;
+}
 
 export const BONUS_VALUE = 3 * ACTIVATIONS_PER_MONTH * ACTIVATION_PRICE; // £1,320
 
 export function priceSentence(now = new Date()) {
   const step = currentStep(now);
-  const next = upcomingSteps(now)[0];
-  if (isFoundingRound(now)) {
-    return `${formatPrice(step.price)} if you start in 2026. There are ${FOUNDING_PLACES} places at this price. You can start any week, and to get this price you need to start by ${LAST_2026_START}.${next ? ` From 1 January it's ${formatPrice(next.price)}.` : ""}`;
-  }
-  return `${formatPrice(step.price)}.${next ? ` ${next.label} it's ${formatPrice(next.price)}.` : ""}`;
+  const next = nextStep(now);
+  if (!next) return `${formatPrice(step.price)}. You can start any week.`;
+  return `${formatPrice(step.price)} when you join by ${deadlineLabel(now)}, and you can start any week. From ${stepStartLabel(next)} it's ${formatPrice(next.price)}.`;
 }
 
 export const GUARANTEE = "Do the whole thing: all four sessions, at least four activations and every workbook. If you haven't felt the shift by the end, I keep working with you until you do, at no extra cost.";

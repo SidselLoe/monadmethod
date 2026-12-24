@@ -1,4 +1,4 @@
-import headshotPhoto from "@/assets/sidsel-headshot.jpg";
+import headshotPhoto from "@/assets/sidsel-headshot.webp";
 import { Link } from "react-router-dom";
 import usePageMeta from "@/hooks/usePageMeta";
 import Navigation from "@/components/Navigation";
@@ -11,12 +11,12 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import brandonCover from "@/assets/testimonials/brandon-cover.jpg";
-import jessicaCover from "@/assets/testimonials/jessica-cover-v2.jpg";
-import backstoryPhoto from "@/assets/backstory-sidsel.jpg";
+import jessicaCover from "@/assets/testimonials/jessica-cover-v2.webp";
+import backstoryPhoto from "@/assets/backstory-sidsel.webp";
 import LineageSection from "@/components/sections/about/LineageSection";
 import BlogCard from "@/components/blog/BlogCard";
 import { blogPosts } from "@/data/blogPosts";
-import speakerPhoto from "@/assets/sidsel-loschenkohl-living-from-the-heart-speaker.png";
+import speakerPhoto from "@/assets/sidsel-loschenkohl-living-from-the-heart-speaker.webp";
 import bookCover from "@/assets/book-cover-power-of-unwavering-belief.jpg";
 import alexandraCover from "@/assets/testimonials/alexandra-cover.jpg";
 import MonadMark from "@/components/MonadMark";
