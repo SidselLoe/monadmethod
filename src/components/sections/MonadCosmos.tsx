@@ -277,7 +277,7 @@ const MonadCosmos = () => {
 
   const titleClass = "text-[32px] leading-[1.08] sm:text-[48px] md:text-[56px] font-extrabold tracking-[-0.03em] text-ink-foreground";
   const eyebrow = (
-    <h2 className="text-[13px] font-semibold uppercase tracking-[0.18em] text-ink-foreground/60">Why it's called the Monad</h2>
+    <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-mint">Why it's called the Monad</h2>
   );
 
   if (still) {
