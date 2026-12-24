@@ -129,7 +129,7 @@ const TheMethod = () => {
       {/* The name */}
       <MonadCosmos />
       <section className="bg-ink text-ink-foreground pt-6 pb-[100px] px-8">
-        <div className="max-w-[760px] mx-auto text-center space-y-5 text-[18px] leading-[1.7] text-ink-foreground/85">
+        <div className="max-w-[760px] mx-auto text-center space-y-5 text-[18px] leading-[1.7] text-ink-foreground">
           <p>
             Somewhere along the way you learned that what you need lives outside you: safety, worth, answers, love. So you try to earn it, prove it or buy it, and every time you place something outside you, you place yourself outside of it.
           </p>

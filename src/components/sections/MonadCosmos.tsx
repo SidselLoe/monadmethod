@@ -289,7 +289,7 @@ const MonadCosmos = () => {
           {beats.map((b) => (
             <div key={b.title}>
               <Title beat={b} className={titleClass} />
-              <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-[1.7] text-ink-foreground/75">{b.body}</p>
+              <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-[1.7] text-ink-foreground">{b.body}</p>
             </div>
           ))}
         </div>
@@ -315,7 +315,7 @@ const MonadCosmos = () => {
               style={{ opacity: i === 0 ? 1 : 0 }}
             >
               <Title beat={b} className={titleClass} />
-              <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.65] text-ink-foreground/75 sm:text-[17px]">{b.body}</p>
+              <p className="mx-auto mt-4 max-w-[520px] text-[15px] leading-[1.65] text-ink-foreground sm:text-[17px]">{b.body}</p>
             </div>
           ))}
         </div>
