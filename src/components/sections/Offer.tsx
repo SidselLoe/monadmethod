@@ -1,4 +1,5 @@
 import MonadMark from "@/components/MonadMark";
+import { VideoCard, videoCards } from "@/components/sections/MoreFromFounders";
 import {
   ACTIVATION_PRICE,
   ACTIVATIONS_PER_MONTH,
@@ -37,6 +38,9 @@ const included = [
     body: "For when something comes up between sessions, which it will.",
   },
 ];
+
+// The client film shown right beside the price.
+const priceProof = videoCards.find((c) => c.name.startsWith("Giacomo"))!;
 
 const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
   const step = currentStep();
@@ -87,7 +91,21 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
           <span className="font-extrabold">Your time:</span> {TIME_COMMITMENT.toLowerCase()}.
         </p>
 
-        <div className="mt-12 rounded-xl bg-ink text-ink-foreground p-8 sm:p-12">
+        <figure data-price-proof className="mt-12 rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-6 sm:gap-10">
+          <div className="w-[170px] shrink-0">
+            <VideoCard {...priceProof} compact hideLabel />
+          </div>
+          <div className="text-center sm:text-left">
+            <blockquote className="text-[22px] sm:text-[28px] font-extrabold leading-[1.25] tracking-[-0.02em] text-foreground">
+              “I'd done six months of coaching before, but one month of Monad OS was more impactful. I saw a change week by week.”
+            </blockquote>
+            <figcaption className="mt-4 text-[15px] text-body">
+              <span className="font-semibold text-foreground">Giacomo Gallazzi</span>, Student and Podcast Host
+            </figcaption>
+          </div>
+        </figure>
+
+        <div className="mt-5 rounded-xl bg-ink text-ink-foreground p-8 sm:p-12">
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 items-center">
             <div>
               <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-foreground/70">
