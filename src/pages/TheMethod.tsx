@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import Navigation from "@/components/Navigation";
 import MethodTheState from "@/components/sections/method/MethodTheState";
+import MonadCosmos from "@/components/sections/MonadCosmos";
 import MethodTestimonials from "@/components/sections/method/MethodTestimonials";
 import Footer from "@/components/sections/Footer";
-import MonadMark from "@/components/MonadMark";
 import usePageMeta from "@/hooks/usePageMeta";
 
 const stories = ["If I stop, it falls apart.", "I'll be enough when.", "I have to earn it.", "I have to hold it all together."];
@@ -127,23 +127,15 @@ const TheMethod = () => {
       </section>
 
       {/* The name */}
-      <section className="bg-ink text-ink-foreground py-[100px] px-8">
-        <div className="max-w-[900px] mx-auto text-center">
-          <MonadMark className="mx-auto h-12 w-12 text-mint" />
-          <h2 className="mt-8 text-3xl sm:text-4xl md:text-[48px] font-normal tracking-[-0.025em]">
-            <span className="font-extrabold">Why it's called</span> the Monad
-          </h2>
-          <div className="mt-8 space-y-5 text-[18px] leading-[1.7] text-ink-foreground/85">
-            <p>
-              The monad is one of the oldest symbols there is. Pythagoras called it the source of all numbers, the one indivisible point everything else unfolds from. For Leibniz, every monad mirrors the whole universe from its own point of view.
-            </p>
-            <p>
-              In this work it stands for you, the self that's left when the noise is removed. Somewhere along the way you learned that what you need lives outside you: safety, worth, answers, love. So you try to earn it, prove it or buy it, and every time you place something outside you, you place yourself outside of it.
-            </p>
-            <p className="text-ink-foreground font-semibold">
-              The work removes what keeps that separation in place. What comes back isn't obtained. It's recovered. It was never missing.
-            </p>
-          </div>
+      <MonadCosmos />
+      <section className="bg-ink text-ink-foreground pt-6 pb-[100px] px-8">
+        <div className="max-w-[760px] mx-auto text-center space-y-5 text-[18px] leading-[1.7] text-ink-foreground/85">
+          <p>
+            Somewhere along the way you learned that what you need lives outside you: safety, worth, answers, love. So you try to earn it, prove it or buy it, and every time you place something outside you, you place yourself outside of it.
+          </p>
+          <p className="text-ink-foreground font-semibold">
+            The work removes what keeps that separation in place. What comes back isn't obtained. It's recovered.
+          </p>
         </div>
       </section>
 
