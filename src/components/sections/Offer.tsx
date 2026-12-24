@@ -100,7 +100,7 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
               “I'd done six months of coaching before, but one month of Monad OS was more impactful. I saw a change week by week.”
             </blockquote>
             <figcaption className="mt-4 text-[15px] text-body">
-              <span className="font-semibold text-foreground">Giacomo Gallazzi</span>, Student and Podcast Host
+              <span className="font-semibold text-foreground">Giacomo Gallazzi</span>, Podcast Host
             </figcaption>
           </div>
         </figure>
