@@ -3,11 +3,12 @@ import Footer from "@/components/sections/Footer";
 import BlogCard from "@/components/blog/BlogCard";
 import { blogPosts } from "@/data/blogPosts";
 import usePageMeta from "@/hooks/usePageMeta";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const Blog = () => {
   usePageMeta(
     "Blog — Sidsel Løschenkohl | The Monad Method",
-    "Writing on founders, identity, state, and what it actually takes to build from alignment.",
+    "Writing on identity, state, and building from alignment.",
     { canonical: "https://www.monadmethod.com/blog", ogType: "website" }
   );
 
@@ -22,11 +23,9 @@ const Blog = () => {
             Blog
           </span>
           <h1 className="mt-6 text-4xl sm:text-5xl md:text-[68px] font-bold text-foreground leading-[1.1] tracking-[-0.5px]">
-            Writing on founders, identity, and state
+            Writing on identity, state, and building from alignment
           </h1>
-          <p className="mt-8 font-editorial italic text-[22px] sm:text-[26px] text-foreground/80 leading-[1.5] max-w-[760px]">
-            What it actually takes to build from alignment instead of pressure.
-          </p>
+          <NewsletterSignup className="mt-10" />
         </div>
       </section>
 

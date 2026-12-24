@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ReactNode } from "react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/sections/Footer";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 const HEADSHOT =
   headshotPhoto;
@@ -46,7 +47,7 @@ const BlogPostLayout = ({
         <div className="max-w-[900px] mx-auto">
           <div className="flex items-center justify-between gap-6 flex-wrap">
             <Link
-              to="/about"
+              to="/blog"
               className="inline-block text-[13px] font-bold tracking-[0.12em] uppercase text-mint hover:underline transition-colors"
             >
               ← Back to Blog
@@ -59,7 +60,7 @@ const BlogPostLayout = ({
           <h1 className="mt-10 text-4xl sm:text-5xl md:text-[68px] font-bold text-foreground leading-[1.1] tracking-[-0.5px]">
             {title}
           </h1>
-          <p className="mt-8 font-editorial italic text-[22px] sm:text-[26px] text-foreground/80 leading-[1.5]">
+          <p className="mt-8 text-[20px] sm:text-[24px] text-foreground/80 leading-[1.5]">
             {excerpt}
           </p>
 
@@ -110,11 +111,9 @@ const BlogPostLayout = ({
               Sidsel Løschenkohl
             </h3>
             <p className="mt-3 text-[15px] text-body leading-[1.75]">
-              Founder of The Monad Method. Strategic partner to founders building
-              from alignment, not pressure. Author of <em>The Power of Unwavering Belief</em>.
-              Sidsel works at the intersection of identity, strategy, and embodied
-              intelligence — helping ambitious founders return to the clearest
-              expression of who they are.
+              Creator of the Monad Method and author of <em>The Power of Unwavering Belief</em>.
+              Sidsel works with people whose work comes from them, at the level below
+              strategy: identity, state and what's been running you.
             </p>
             <Link
               to="/about"
@@ -123,6 +122,13 @@ const BlogPostLayout = ({
               More about Sidsel →
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* NEWSLETTER */}
+      <section className="bg-background pb-[80px] px-8">
+        <div className="max-w-[760px] mx-auto rounded-xl border border-border p-8">
+          <NewsletterSignup />
         </div>
       </section>
 

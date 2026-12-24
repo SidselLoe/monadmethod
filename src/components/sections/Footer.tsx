@@ -1,3 +1,5 @@
+import NewsletterSignup from "@/components/NewsletterSignup";
+
 const Footer = () => {
   return (
     <footer className="bg-foreground px-8 pt-20 pb-10">
@@ -9,6 +11,7 @@ const Footer = () => {
             <p className="text-[34px] leading-none tracking-[-0.025em] text-primary-foreground">
               <span className="font-extrabold">monad</span>{" "}<span className="font-normal">studios</span>
             </p>
+            <NewsletterSignup tone="dark" className="mt-10" />
           </div>
 
           {/* Right side — Social icons + links */}
@@ -57,8 +60,6 @@ const Footer = () => {
             © Monad Studios Ltd 2026. All rights reserved.
           </p>
           <div className="mt-3 flex flex-wrap items-center justify-center gap-y-2 text-[13px]">
-            <a href="/attachment-map" className="text-mint hover:underline">The attachment map</a>
-            <span className="mx-2 text-mint/50">|</span>
             <a href="/blog" className="text-mint hover:underline">Blog</a>
             <span className="mx-2 text-mint/50">|</span>
             <a href="mailto:sidsel@loschenkohl.com" className="text-mint hover:underline">Contact</a>
