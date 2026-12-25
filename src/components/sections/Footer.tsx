@@ -1,6 +1,11 @@
 import NewsletterSignup from "@/components/NewsletterSignup";
 
-const Footer = () => {
+type FooterProps = {
+  /** Pages that already carry their own email signup can leave the newsletter form out. */
+  showNewsletter?: boolean;
+};
+
+const Footer = ({ showNewsletter = true }: FooterProps) => {
   return (
     <footer className="bg-foreground px-8 pt-20 pb-10">
       <div className="max-w-[1100px] mx-auto">
@@ -11,7 +16,7 @@ const Footer = () => {
             <p className="text-[34px] leading-none tracking-[-0.025em] text-primary-foreground">
               <span className="font-extrabold">monad</span>{" "}<span className="font-normal">studios</span>
             </p>
-            <NewsletterSignup tone="dark" className="mt-10" />
+            {showNewsletter && <NewsletterSignup tone="dark" className="mt-10" />}
           </div>
 
           {/* Right side — Social icons + links */}
