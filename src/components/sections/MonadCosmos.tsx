@@ -14,7 +14,7 @@ const beats: Beat[] = [
   {
     title: "The whole universe, mirrored in you",
     accent: "mirrored in you",
-    body: "Leibniz wrote that every being reflects the entire universe from its own point of view. He called each one a monad.",
+    body: "Monad comes from the Greek word for one. In this work, the one is you.",
   },
 ];
 
