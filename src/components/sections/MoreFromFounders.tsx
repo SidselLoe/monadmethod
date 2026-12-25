@@ -120,7 +120,7 @@ export const VideoCard = ({ name, company, vimeoId, localVideo, poster, cover, c
           {!hideLabel && <div className={`absolute inset-0 z-[2] flex items-end justify-end ${small ? "p-3" : "p-5"}`} style={{ background: "linear-gradient(transparent 0%, rgba(0,0,0,0.55) 100%)" }}>
             <div className="text-right">
               <p className={`${small ? "text-[13px]" : "text-lg"} font-semibold text-white leading-[1.2] whitespace-pre-line`}>{name}</p>
-              <p className={`${small ? "text-[10px] leading-[1.3]" : "text-xs"} text-white/70`}>{company}</p>
+              <p className={`${small ? "text-[10px] leading-[1.3]" : "text-xs"} text-white`}>{company}</p>
             </div>
           </div>}
           {/* Large centered Monad-style play button */}

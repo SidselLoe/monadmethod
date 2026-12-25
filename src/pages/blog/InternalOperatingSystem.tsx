@@ -54,7 +54,7 @@ const InternalOperatingSystem = () => {
         <p>You can have clean strategy and still self-sabotage.</p>
         <p>You can have positive mindset and still feel stuck.</p>
         <p>Because if the operating system underneath is running:</p>
-        <div className="font-editorial italic text-[20px] text-foreground/80 space-y-2 pl-6 border-l-2 border-mint">
+        <div className="font-editorial italic text-[20px] text-foreground space-y-2 pl-6 border-l-2 border-mint">
           <p>I'm only valuable when I'm producing.</p>
           <p>Rest is dangerous.</p>
           <p>If I delegate this, it won't get done right.</p>

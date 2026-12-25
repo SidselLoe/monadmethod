@@ -129,7 +129,7 @@ const MethodLoop = ({ parts }: { parts: LoopPart[] }) => {
           {parts.map((p) => (
             <div key={p.title}>
               <Title part={p} className={titleClass} />
-              <p className="mx-auto mt-5 max-w-[560px] text-[16px] leading-[1.7] text-ink-foreground/75">{p.body}</p>
+              <p className="mx-auto mt-5 max-w-[560px] text-[16px] leading-[1.7] text-mint-light">{p.body}</p>
             </div>
           ))}
         </div>
@@ -150,7 +150,7 @@ const MethodLoop = ({ parts }: { parts: LoopPart[] }) => {
               style={{ opacity: i === 0 ? 1 : 0 }}
             >
               <Title part={p} className={titleClass} />
-              <p className="mx-auto mt-5 max-w-[560px] text-[15px] leading-[1.7] text-ink-foreground/75 sm:text-[17px]">{p.body}</p>
+              <p className="mx-auto mt-5 max-w-[560px] text-[15px] leading-[1.7] text-mint-light sm:text-[17px]">{p.body}</p>
             </div>
           ))}
         </div>

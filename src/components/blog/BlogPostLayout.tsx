@@ -60,7 +60,7 @@ const BlogPostLayout = ({
           <h1 className="mt-10 text-4xl sm:text-5xl md:text-[68px] font-bold text-foreground leading-[1.1] tracking-[-0.5px]">
             {title}
           </h1>
-          <p className="mt-8 text-[20px] sm:text-[24px] text-foreground/80 leading-[1.5]">
+          <p className="mt-8 text-[20px] sm:text-[24px] text-foreground leading-[1.5]">
             {excerpt}
           </p>
 

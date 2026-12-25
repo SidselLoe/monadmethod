@@ -36,7 +36,7 @@ const NewsletterSignup = ({ tone = "light", className = "" }: Props) => {
   };
 
   const heading = dark ? "text-primary-foreground" : "text-foreground";
-  const body = dark ? "text-primary-foreground/70" : "text-body";
+  const body = dark ? "text-mint-light" : "text-body";
 
   return (
     <div className={className}>
@@ -59,7 +59,7 @@ const NewsletterSignup = ({ tone = "light", className = "" }: Props) => {
             maxLength={255}
             value={email}
             onChange={(e) => { setEmail(e.target.value); if (state === "error") setState("idle"); }}
-            className={`h-11 w-full rounded-full px-5 text-[14px] outline-none sm:w-[280px] ${dark ? "bg-white/10 text-primary-foreground placeholder:text-primary-foreground/50 border border-white/20 focus:border-mint" : "bg-white text-foreground border border-border focus:border-mint"}`}
+            className={`h-11 w-full rounded-full px-5 text-[14px] outline-none sm:w-[280px] ${dark ? "bg-mint/10 text-primary-foreground placeholder:text-mint-light border border-mint-light/40 focus:border-mint" : "bg-white text-foreground border border-border focus:border-mint"}`}
           />
           <button
             type="submit"

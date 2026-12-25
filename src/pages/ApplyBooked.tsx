@@ -19,10 +19,10 @@ const ApplyBooked = () => {
           <p>3. What would make this call worth your time?</p>
         </div>
         <Button asChild className="mt-9 h-auto w-full rounded-full bg-accent px-6 py-2.5 text-xs font-semibold uppercase tracking-[0.3px] text-accent-foreground hover:bg-accent/90 sm:w-auto"><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">Send a voice note on WhatsApp</a></Button>
-        <a href={ACTIVATION_URL} target="_blank" rel="noopener noreferrer" className="mx-auto mt-8 block max-w-max text-[14px] font-normal text-foreground/70 underline underline-offset-4">Want to feel the work first? Join a Monad Activation this week.</a>
+        <a href={ACTIVATION_URL} target="_blank" rel="noopener noreferrer" className="mx-auto mt-8 block max-w-max text-[14px] font-normal text-foreground underline underline-offset-4">Want to feel the work first? Join a Monad Activation this week.</a>
       </div>
     </main>
-    <footer className="px-4 py-8 text-center text-[14px] font-normal text-foreground/70">© Monad Studios Ltd 2026 · <a href="/privacy-policy" className="hover:underline">Privacy</a> · <a href="/terms-of-service" className="hover:underline">Terms</a></footer>
+    <footer className="px-4 py-8 text-center text-[14px] font-normal text-foreground">© Monad Studios Ltd 2026 · <a href="/privacy-policy" className="hover:underline">Privacy</a> · <a href="/terms-of-service" className="hover:underline">Terms</a></footer>
   </div>;
 };
 export default ApplyBooked;

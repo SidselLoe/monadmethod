@@ -109,7 +109,7 @@ const TheMethod = () => {
             {parts.map((p) => (
               <div key={p.title} className="bg-card border border-border rounded-xl p-8 flex flex-col">
                 <span className="text-[34px] font-extrabold leading-none text-mint">{p.step}</span>
-                <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground/70">{p.label}</p>
+                <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground">{p.label}</p>
                 <h3 className="mt-2 text-[22px] font-extrabold text-foreground leading-[1.3]">{p.title}</h3>
                 <p className="mt-3 text-[15px] text-body leading-[1.7] flex-1">{p.body}</p>
                 {p.link && (
@@ -129,7 +129,7 @@ const TheMethod = () => {
       {/* The name */}
       <MonadCosmos />
       <section className="bg-ink text-ink-foreground pt-6 pb-[100px] px-8">
-        <div className="max-w-[760px] mx-auto text-center space-y-5 text-[18px] leading-[1.7] text-ink-foreground">
+        <div className="max-w-[760px] mx-auto text-center space-y-5 text-[18px] leading-[1.7] text-mint-light">
           <p>
             Somewhere along the way you learned that what you need lives outside you: safety, worth, answers, love. So you try to earn it, prove it or buy it, and every time you place something outside you, you place yourself outside of it.
           </p>
@@ -150,9 +150,9 @@ const TheMethod = () => {
           <div className="mt-14 grid grid-cols-1 md:grid-cols-3 gap-5">
             {offers.map((o) => (
               <div key={o.eyebrow} className={`rounded-xl p-8 flex flex-col ${o.featured ? "bg-ink text-ink-foreground" : "bg-card border border-border"}`}>
-                <p className={`text-[12px] font-semibold uppercase tracking-[0.12em] ${o.featured ? "text-mint" : "text-foreground/70"}`}>{o.eyebrow}</p>
+                <p className={`text-[12px] font-semibold uppercase tracking-[0.12em] ${o.featured ? "text-mint" : "text-foreground"}`}>{o.eyebrow}</p>
                 <h3 className="mt-3 text-[22px] font-extrabold leading-[1.3]">{o.title}</h3>
-                <p className={`mt-3 text-[15px] leading-[1.7] flex-1 ${o.featured ? "text-ink-foreground/85" : "text-body"}`}>{o.body}</p>
+                <p className={`mt-3 text-[15px] leading-[1.7] flex-1 ${o.featured ? "text-mint-light" : "text-body"}`}>{o.body}</p>
                 <Link
                   to={o.cta.href}
                   className={`mt-6 self-start inline-flex text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full transition-colors ${o.featured ? "bg-accent text-accent-foreground hover:bg-accent/90" : "border border-mint-border text-foreground hover:bg-surface"}`}

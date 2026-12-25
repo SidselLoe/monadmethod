@@ -68,7 +68,7 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
                 <div>
                   <h3 className="text-[20px] font-extrabold text-foreground leading-[1.35]">{item.title}</h3>
                   <p className="mt-3 text-[15px] text-body leading-[1.7]">{item.body}</p>
-                  {item.value && <p className="mt-4 text-[13px] font-semibold text-foreground/70">{item.value}</p>}
+                  {item.value && <p className="mt-4 text-[13px] font-semibold text-foreground">{item.value}</p>}
                 </div>
               </div>
             </div>
@@ -108,11 +108,11 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
         <div className="mt-5 rounded-xl bg-ink text-ink-foreground p-8 sm:p-12">
           <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr] gap-10 items-center">
             <div>
-              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-foreground/70">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-mint">
                 {founding ? "Founding price" : "Investment"}
               </p>
               <p className="mt-4 text-[56px] sm:text-[72px] font-extrabold leading-none tracking-[-0.025em]">{formatPrice(step.price)}</p>
-              <p className="mt-4 text-[16px] leading-[1.7] text-ink-foreground/85">
+              <p className="mt-4 text-[16px] leading-[1.7] text-mint-light">
                 {deadline ? `Join by ${deadline} for this price. You can start any week.` : "You can start any week."}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
@@ -144,17 +144,17 @@ const Offer = ({ applyHref = APPLY_URL }: { applyHref?: string }) => {
               <li className="flex items-center justify-between rounded-lg bg-ink-foreground px-5 py-4 text-ink">
                 <span className="text-[15px] font-semibold">
                   {deadline ? `Until ${deadline}` : "Now"}
-                  {deadline && <span className="ml-2 font-normal text-ink/60">{timeLeftLabel()}</span>}
+                  {deadline && <span className="ml-2 font-normal text-ink">{timeLeftLabel()}</span>}
                 </span>
                 <span className="text-[18px] font-extrabold">{formatPrice(step.price)}</span>
               </li>
               {later.map((s) => (
-                <li key={s.price} className="flex items-center justify-between rounded-lg border border-ink-foreground/20 px-5 py-4 text-ink-foreground/70">
+                <li key={s.price} className="flex items-center justify-between rounded-lg border border-mint-light/30 px-5 py-4 text-mint-light">
                   <span className="text-[15px] font-semibold">From {stepStartLabel(s)}</span>
                   <span className="text-[18px] font-extrabold">{formatPrice(s.price)}</span>
                 </li>
               ))}
-              {later.length > 0 && <li className="pt-2 text-[13px] text-ink-foreground/70 leading-[1.6]">The price goes up on the dates above.</li>}
+              {later.length > 0 && <li className="pt-2 text-[13px] text-mint-light leading-[1.6]">The price goes up on the dates above.</li>}
             </ul>
           </div>
         </div>

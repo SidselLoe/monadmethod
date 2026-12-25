@@ -100,7 +100,7 @@ const Activations = () => {
                 </span>
                 <span>
                   <span className="block text-[18px] sm:text-[26px] font-extrabold tracking-[-0.01em] leading-tight">Inside a Monad Activation</span>
-                  <span className="block text-[13px] sm:text-[15px] text-white/80 mt-0.5">90 seconds</span>
+                  <span className="block text-[13px] sm:text-[15px] text-white mt-0.5">90 seconds</span>
                 </span>
               </span>
             </>
@@ -191,7 +191,7 @@ const Activations = () => {
       <section className="bg-surface py-[60px] px-8">
         <div className="max-w-[1100px] mx-auto">
           <div className="bg-mint-light rounded-xl px-10 py-8 sm:px-12 flex flex-col md:flex-row items-center gap-8">
-            <MonadMark className="h-10 w-10 text-foreground shrink-0" />
+            <MonadMark className="h-10 w-10 text-white shrink-0" />
             <div className="flex-1 text-center md:text-left">
               <h3 className="text-xl sm:text-2xl font-extrabold text-foreground">Try one, or go all in</h3>
               <p className="mt-3 text-[16px] text-foreground leading-[1.75]">

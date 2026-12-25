@@ -32,7 +32,7 @@ const Hero = () => {
           </a>
         )}
 
-        <SplitHeading as="h1" first="You know how to do it." rest="So why isn't it moving?" className="text-4xl sm:text-5xl md:text-[72px] text-foreground [&>span]:block [&>span]:[text-wrap:balance]" />
+        <SplitHeading as="h1" first="You know how to do it." rest="So why isn't it moving?" className="text-[clamp(36px,12.3vw,52px)] sm:text-[56px] md:text-[72px] leading-[1.1] md:leading-none text-foreground [&>span]:block [&>span]:[text-wrap:balance]" />
 
         <p className="mt-8 text-[20px] text-foreground font-normal max-w-[720px] mx-auto leading-[1.7] [text-wrap:pretty]">
           It was never the strategy. It's the pattern running underneath, and it shows up in your work, your money, your health and your relationships. Monad OS connects you with yourself in 30 days, one to one with me.

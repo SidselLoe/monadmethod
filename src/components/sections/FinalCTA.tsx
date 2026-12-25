@@ -10,7 +10,7 @@ const FinalCTA = () => {
         <div className="bg-mint-light rounded-xl px-10 py-6 sm:px-12 sm:py-8 flex flex-col md:flex-row items-center gap-8 text-foreground">
           {/* Icon */}
           <div className="flex-shrink-0">
-            <MonadMark />
+            <MonadMark className="h-8 w-8 text-white" />
           </div>
 
           {/* Text */}

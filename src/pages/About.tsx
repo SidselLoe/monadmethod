@@ -115,7 +115,7 @@ const About = () => {
             <p className="font-normal text-[24px] md:text-[32px] text-foreground max-w-[900px] mx-auto leading-[1.55]">
               "Building a business is a spiritual act. It asks you to become the person who can hold what you are here to create."
             </p>
-            <span className="block mt-5 text-[14px] font-normal text-foreground/70">
+            <span className="block mt-5 text-[14px] font-normal text-foreground">
               Sidsel Løschenkohl
             </span>
           </div>
@@ -261,7 +261,7 @@ const About = () => {
           </div>
 
           <div className="mt-14 bg-mint-light rounded-2xl px-10 py-6 sm:px-12 sm:py-8 flex flex-col md:flex-row items-center gap-8">
-            <MonadMark />
+            <MonadMark className="h-8 w-8 text-white" />
             <div className="flex-1 text-center md:text-left">
               <h3 className="text-xl sm:text-2xl font-extrabold text-foreground">
                 Interested in having me speak at your event or conference?
@@ -304,7 +304,7 @@ const About = () => {
             <h2 className="mt-4 text-[32px] md:text-[48px] font-normal leading-[1.1] tracking-[-0.025em]">
               <span className="font-extrabold">The Power</span> of Unwavering Belief
             </h2>
-            <p className="mt-6 text-[18px] leading-[1.7] text-ink-foreground/85">
+            <p className="mt-6 text-[18px] leading-[1.7] text-mint-light">
               A book about how reality changes when belief stops being abstract and becomes lived. On identity, inner state, and the unseen laws behind what we create.
             </p>
             <a
@@ -362,17 +362,17 @@ const About = () => {
       <section className="bg-background py-16 md:py-[100px] px-4 sm:px-8">
         <div className="max-w-[1100px] mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="rounded-xl bg-mint-light p-8 sm:p-10 flex flex-col">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground/70">Feel it first</p>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-foreground">Feel it first</p>
             <h3 className="mt-3 text-[26px] font-extrabold text-foreground leading-[1.25]">Come to a Monad Activation</h3>
             <p className="mt-3 text-[16px] text-foreground leading-[1.7] flex-1">Lie down at home, close your eyes and receive. 90 minutes, online, £44.</p>
-            <Link to="/activations" className="mt-7 self-start inline-flex border border-foreground/20 text-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-background transition-colors">
+            <Link to="/activations" className="mt-7 self-start inline-flex border border-mint-border text-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-background transition-colors">
               See how it works
             </Link>
           </div>
           <div className="rounded-xl bg-ink text-ink-foreground p-8 sm:p-10 flex flex-col">
             <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-mint">Go all in</p>
             <h3 className="mt-3 text-[26px] font-extrabold leading-[1.25]">Start Monad OS</h3>
-            <p className="mt-3 text-[16px] text-ink-foreground/85 leading-[1.7] flex-1">30 days, one to one with me. You can start any week.</p>
+            <p className="mt-3 text-[16px] text-mint-light leading-[1.7] flex-1">30 days, one to one with me. You can start any week.</p>
             <Link to="/" className="mt-7 self-start inline-flex bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors">
               See Monad OS
             </Link>

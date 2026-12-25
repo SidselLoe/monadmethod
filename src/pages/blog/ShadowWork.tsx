@@ -62,7 +62,7 @@ const ShadowWork = () => {
         </p>
         <p>A work problem here. A relationship problem there. A money problem somewhere else.</p>
         <p>Underneath them, usually one conclusion.</p>
-        <div className="font-editorial italic text-[20px] text-foreground/80 space-y-2 pl-6 border-l-2 border-mint">
+        <div className="font-editorial italic text-[20px] text-foreground space-y-2 pl-6 border-l-2 border-mint">
           <p>I'm only valuable when I'm useful.</p>
           <p>If I disappoint someone, they'll leave.</p>
           <p>Needing people is dangerous.</p>
