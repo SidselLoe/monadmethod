@@ -7,7 +7,7 @@ import MonadMark from "@/components/MonadMark";
 import SplitHeading from "@/components/SplitHeading";
 import UpgradeSignup from "@/components/sections/upgrade/UpgradeSignup";
 import usePageMeta from "@/hooks/usePageMeta";
-import { upgrade } from "@/data/upgrade2027";
+import { upgrade, workshopOpen } from "@/data/upgrade2027";
 
 const sidselPhoto = "https://hciqvcspehfitlgclhud.supabase.co/storage/v1/object/public/sidsel/Headshot%201.jpg";
 
@@ -30,7 +30,8 @@ const ceilings = [
   },
 ];
 
-const parts = [
+// The three parts while the live workshop is still ahead.
+const liveParts = [
   {
     label: "The workbook",
     title: "See what ran your year",
@@ -48,6 +49,23 @@ const parts = [
     title: "Shift your state",
     accent: "state",
     body: `Right after, at ${upgrade.activationTime}. You lie down at home and receive, guided by music. This is how you work with your energy to become the person your goals are already true for. It's included when you join the workshop.`,
+  },
+];
+
+// The same three parts once the workshop has passed: nothing on the page points at a date.
+const laterParts = [
+  liveParts[0],
+  {
+    label: "Living it",
+    title: "Act as who you're becoming",
+    accent: "becoming",
+    body: "Then you live it. Intentions that are aligned, the action that follows from them, and acting as that person now, before anything outside has changed.",
+  },
+  {
+    label: "Monad Activations",
+    title: "Shift your state",
+    accent: "state",
+    body: "Live group sessions online. You lie down at home and receive, guided by music. This is how you work with your energy to become the person your goals are already true for.",
   },
 ];
 
@@ -80,11 +98,13 @@ const eyebrowClass = "text-[13px] font-bold uppercase tracking-[0.12em] text-for
 const Upgrade2027 = () => {
   usePageMeta(
     "The 2027 Upgrade | Sidsel Løschenkohl",
-    "A free workbook and live workshop. Look back on the year you lived, put down what you're done carrying, and choose who you are from here.",
+    "A free workbook. Look back on the year you lived, put down what you're done carrying, and choose who you are from here.",
     { canonical: "https://www.monadmethod.com/2027", ogType: "website" }
   );
   const [playing, setPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const open = workshopOpen();
+  const parts = open ? liveParts : laterParts;
 
   return (
     <div className="min-h-screen">
@@ -95,7 +115,7 @@ const Upgrade2027 = () => {
         <div className="max-w-[1100px] mx-auto text-center">
           <p className="inline-flex flex-wrap items-center justify-center gap-x-2 mb-10 rounded-full border border-border bg-mint-light px-4 py-1.5 text-[13px] text-foreground">
             <span className="font-extrabold">Free workbook</span>
-            <span>Live workshop {upgrade.workshopShort}</span>
+            <span>{open ? `Live workshop ${upgrade.workshopShort}` : "About 90 minutes"}</span>
           </p>
 
           <SplitHeading
@@ -172,7 +192,9 @@ const Upgrade2027 = () => {
           </h2>
           <div className="mt-8 max-w-[820px] mx-auto space-y-5 text-[18px] text-body text-center leading-[1.7]">
             <p>
-              Seeing your year clearly is the start. Then you have to live it. So you do the workbook on your own, before {upgrade.workshopShort}, and then we meet live, where I help you make sure the change actually happens.
+              {open
+                ? `Seeing your year clearly is the start. Then you have to live it. So you do the workbook on your own, before ${upgrade.workshopShort}, and then we meet live, where I help you make sure the change actually happens.`
+                : "Seeing your year clearly is the start. Then you have to live it. The workbook is yours to do on your own, in your own time. What comes after is how the change actually happens."}
             </p>
           </div>
         </div>

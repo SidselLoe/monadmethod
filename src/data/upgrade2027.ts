@@ -18,8 +18,13 @@ export const upgrade = {
   workshopStart: "18:00 UK time",
   workshopTime: "18:00 to 18:45 UK time",
   activationTime: "19:00",
+  /** When the live workshop ends (18:45 UK time). After this the pages stop mentioning it by themselves. */
+  workshopEnds: "2027-01-17T18:45:00Z",
   /** The address people share with a friend. */
   shareUrl: "monadmethod.com/2027",
   signupPath: "/2027",
   thankYouPath: "/2027/thank-you",
 };
+
+/** True until the live workshop has ended. */
+export const workshopOpen = () => Date.now() < Date.parse(upgrade.workshopEnds);

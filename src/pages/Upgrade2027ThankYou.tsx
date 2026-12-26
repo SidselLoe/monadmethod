@@ -3,7 +3,7 @@ import Navigation from "@/components/Navigation";
 import Footer from "@/components/sections/Footer";
 import SplitHeading from "@/components/SplitHeading";
 import usePageMeta from "@/hooks/usePageMeta";
-import { upgrade } from "@/data/upgrade2027";
+import { upgrade, workshopOpen } from "@/data/upgrade2027";
 
 const ctaClass =
   "inline-flex bg-accent text-accent-foreground text-xs font-semibold uppercase tracking-[0.3px] px-6 py-2.5 rounded-full hover:bg-accent/90 transition-colors";
@@ -28,20 +28,28 @@ const Upgrade2027ThankYou = () => {
     }
   };
 
+  const open = workshopOpen();
+
   const steps: { title: string; body: string; link?: { label: string; href: string } }[] = [
     {
       title: "Confirm your email",
-      body: "I've sent you one email. Click the link in it, so the workshop link and my notes can reach you. If it isn't there in 15 minutes, look in spam or promotions.",
+      body: `I've sent you one email. Click the link in it, so ${open ? "the workshop link and my notes" : "my notes"} can reach you. If it isn't there in 15 minutes, look in spam or promotions.`,
     },
     {
       title: "Block 90 minutes",
-      body: `Do the workbook on your own, any time before ${upgrade.workshopShort}. Put it in your calendar now. All you need is your phone, and a pen and one sheet of paper for part two.`,
+      body: `Do the workbook on your own, ${open ? `any time before ${upgrade.workshopShort}` : "this week"}. Put it in your calendar now. All you need is your phone, and a pen and one sheet of paper for part two.`,
     },
-    {
-      title: `Keep ${upgrade.workshopDay} free`,
-      body: `The live workshop is ${upgrade.workshopTime}, online and free. It's where what you saw becomes how you live. Stay for the Monad Activation at ${upgrade.activationTime}. It's included when you join the workshop.`,
-      link: upgrade.workshopUrl ? { label: "Save my seat", href: upgrade.workshopUrl } : undefined,
-    },
+    open
+      ? {
+          title: `Keep ${upgrade.workshopDay} free`,
+          body: `The live workshop is ${upgrade.workshopTime}, online and free. It's where what you saw becomes how you live. Stay for the Monad Activation at ${upgrade.activationTime}. It's included when you join the workshop.`,
+          link: upgrade.workshopUrl ? { label: "Save my seat", href: upgrade.workshopUrl } : undefined,
+        }
+      : {
+          title: "Come to a Monad Activation",
+          body: "Seeing it is the first half. A Monad Activation is where you work with your energy to become the person your goals are already true for. Live, online, and you lie down at home.",
+          link: { label: "How an activation works", href: "/activations" },
+        },
   ];
 
   return (
@@ -81,7 +89,7 @@ const Upgrade2027ThankYou = () => {
                 <h3 className="mt-6 text-[20px] font-extrabold text-foreground leading-[1.35]">{step.title}</h3>
                 <p className="mt-3 text-[15px] text-body leading-[1.7]">{step.body}</p>
                 {step.link && (
-                  <a href={step.link.href} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-4 inline-block`}>
+                  <a href={step.link.href} {...(step.link.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })} className={`${linkClass} mt-4 inline-block`}>
                     {step.link.label}
                   </a>
                 )}
