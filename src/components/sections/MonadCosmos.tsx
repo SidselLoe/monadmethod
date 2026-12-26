@@ -131,7 +131,7 @@ const MonadCosmos = () => {
 
   const titleClass = "text-[32px] leading-[1.08] sm:text-[48px] md:text-[56px] font-extrabold tracking-[-0.03em] text-ink-foreground";
   const eyebrow = (
-    <h2 className="text-[13px] font-bold uppercase tracking-[0.12em] text-mint">Why it's called the Monad</h2>
+    <h2 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mint">Why it's called the Monad</h2>
   );
 
   if (still) {
@@ -160,7 +160,7 @@ const MonadCosmos = () => {
           <circle cx="50" cy="50" r="10" fill="#7ec8c8" />
         </svg>
         <div className="absolute inset-x-6 top-[62%] mx-auto max-w-[760px]">
-          <div className="absolute inset-x-0 -top-16 text-center">{eyebrow}</div>
+          <div className="absolute inset-x-0 -top-11 text-center">{eyebrow}</div>
           {beats.map((b, i) => (
             <div
               key={b.title}
