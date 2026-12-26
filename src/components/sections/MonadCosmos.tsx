@@ -136,7 +136,7 @@ const MonadCosmos = () => {
 
   if (still) {
     return (
-      <div className="bg-ink px-8 pt-[100px] pb-10 text-center">
+      <div className="bg-foreground px-8 pt-[100px] pb-10 text-center">
         {eyebrow}
         <Symbol className="mx-auto mt-10 w-[min(52vw,260px)]" />
         <div className="mx-auto mt-14 max-w-[720px] space-y-14">
@@ -152,15 +152,15 @@ const MonadCosmos = () => {
   }
 
   return (
-    <div ref={trackRef} data-monad-cosmos className="relative bg-ink" style={{ height: "calc(100svh + 240vh)" }}>
+    <div ref={trackRef} data-monad-cosmos className="relative bg-foreground" style={{ height: "calc(100svh + 240vh)" }}>
       <div ref={stageRef} className="sticky top-0 h-[100svh] overflow-hidden">
         <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
         <svg ref={symbolRef} viewBox="-1 -1 102 102" aria-hidden="true" className="absolute" style={{ opacity: 0 }}>
           <circle cx="50" cy="50" r="43.25" fill="none" stroke="#7ec8c8" strokeWidth="13.5" />
           <circle cx="50" cy="50" r="10" fill="#7ec8c8" />
         </svg>
-        <div className="absolute inset-x-0 top-[92px] text-center">{eyebrow}</div>
         <div className="absolute inset-x-6 top-[62%] mx-auto max-w-[760px]">
+          <div className="absolute inset-x-0 -top-16 text-center">{eyebrow}</div>
           {beats.map((b, i) => (
             <div
               key={b.title}
