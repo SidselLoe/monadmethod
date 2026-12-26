@@ -2,8 +2,8 @@
 // Everything that is likely to change sits here, so the pages never need editing for it.
 
 export const upgrade = {
-  /** Kit form the signups go to. Same form as the rest of the site until the workbook has its own. */
-  kitFormId: "10379975",
+  /** Kit form "The 2027 Upgrade (website)". Its confirmation email is the welcome email: the button confirms and opens the workbook. */
+  kitFormId: "10387297",
   /** Optional Kit tag id, so workbook signups can be told apart from newsletter signups. */
   kitTagId: "",
   /** Where "Open the workbook" goes. The PDF sits in /public; replace that file to update the workbook. */

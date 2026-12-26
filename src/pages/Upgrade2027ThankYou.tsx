@@ -33,7 +33,7 @@ const Upgrade2027ThankYou = () => {
   const steps: { title: string; body: string; link?: { label: string; href: string } }[] = [
     {
       title: "Confirm your email",
-      body: `I've sent you one email. Click the link in it, so ${open ? "the workshop link and my notes" : "my notes"} can reach you. If it isn't there in 15 minutes, look in spam or promotions.`,
+      body: `I've sent you one email with the workbook in it. Press the button there, so ${open ? "the workshop link and my notes" : "my notes"} can reach you. If it isn't there in 15 minutes, look in spam or promotions.`,
     },
     {
       title: "Block 90 minutes",
