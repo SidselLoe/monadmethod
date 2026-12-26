@@ -70,7 +70,7 @@ const ClosingSky = ({ children }: { children: ReactNode }) => {
   }, []);
 
   return (
-    <section ref={stageRef} data-closing-sky className="relative h-[88svh] min-h-[600px] max-h-[900px] overflow-hidden bg-ink">
+    <section ref={stageRef} data-closing-sky className="relative h-[88svh] min-h-[600px] max-h-[900px] overflow-hidden bg-foreground">
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" aria-hidden="true" />
       <svg ref={symbolRef} viewBox="-1 -1 102 102" aria-hidden="true" className="absolute" style={{ opacity: 0 }}>
         <circle cx="50" cy="50" r="43.25" fill="none" stroke="#7ec8c8" strokeWidth="13.5" />
@@ -80,7 +80,7 @@ const ClosingSky = ({ children }: { children: ReactNode }) => {
       <div
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0 h-[46%]"
-        style={{ background: "radial-gradient(ellipse 60% 55% at 50% 48%, hsl(var(--ink) / 0.82), hsl(var(--ink) / 0))" }}
+        style={{ background: "radial-gradient(ellipse 60% 55% at 50% 48%, hsl(var(--foreground) / 0.82), hsl(var(--foreground) / 0))" }}
       />
       <div className="absolute inset-x-6 top-[59%] mx-auto max-w-[760px] text-center">{children}</div>
     </section>
