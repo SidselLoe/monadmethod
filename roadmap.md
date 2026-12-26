@@ -26,4 +26,4 @@
 - [x] Fix Monad OS start wording: it starts every week, any day, not every Monday; rephrase the pricing line and remove "no timers".
 
 - [x] Match the universe section's background to the footer's near-black on /the-method.
-- [ ] Rework the "Why it's called the Monad" eyebrow in the universe section so it reads as part of the design.
+- [x] Rework the "Why it's called the Monad" eyebrow in the universe section so it reads as part of the design.
